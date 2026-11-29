@@ -1,7 +1,7 @@
 <!-- Miscellany panel. Content lives in _data/misc.yml; this file only lays it out:
      a card per hobby, with optional Instagram posts. -->
 {%- assign M = site.data.misc -%}
-<h2>Miscellany</h2>
+<h2>Miscellany{% include section-link.html id="misc" %}</h2>
 <p class="panel-intro">{{ M.intro }}</p>
 
 {%- assign has_posts = false -%}

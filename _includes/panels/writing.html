@@ -1,5 +1,5 @@
 <!-- Writing panel. Lists posts from _posts/ (newest first); until there are any, shows a short note. -->
-<h2>Writing</h2>
+<h2>Writing{% include section-link.html id="writing" %}</h2>
 {%- if site.posts.size > 0 %}
 <ul class="plain posts">
   {%- for post in site.posts %}

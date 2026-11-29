@@ -1,0 +1,11 @@
+{%- comment -%}
+  The small link icon after a section's heading, to the section's own page (for LinkedIn and other shares).
+  Use inside the heading: <h2>Talks{% include section-link.html id="talks" %}</h2>
+  It shows only when a page with `section: <id>` exists (a stub in sections/, see _layouts/section.html),
+  and not on that page itself. So adding sections/writing.html later is all it takes for Writing to get its icon.
+{%- endcomment -%}
+{%- assign spage = site.pages | where: "section", include.id | first -%}
+{%- if spage and page.section != include.id -%}
+{%- assign stitle = site.data.sections | where: "id", include.id | map: "title" | first -%}
+<a class="tlink" href="{{ spage.url | relative_url }}" title="Open {{ stitle }} on its own page (for sharing)" aria-label="{{ stitle }}: open this section on its own page"><i class="fa-solid fa-link" aria-hidden="true"></i></a>
+{%- endif -%}

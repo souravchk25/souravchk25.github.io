@@ -563,8 +563,9 @@ div.lec-art { cursor: default; }
 @media (max-width: 1100px) { .hob-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .hob-grid { grid-template-columns: 1fr; } .hob.has-posts { grid-column: auto; } }
 
-/* ---------- the small link after each thread title: the thread's own page (research/<id>.html), for sharing ---------- */
-.theme h3 .tlink { font-size: 0.55em; color: var(--muted); opacity: 0.45; margin-left: 0.45em; vertical-align: 0.2em; text-decoration: none; transition: opacity 0.2s, color 0.2s; }
-.theme:hover h3 .tlink, .theme h3 .tlink:focus-visible { opacity: 0.9; }
+/* ---------- the small link after each thread title and section heading: its own page (research/<id>.html, sections/<id>.html), for sharing ---------- */
+.theme h3 .tlink, .panel h2 .tlink { font-size: 0.55em; color: var(--muted); opacity: 0.45; margin-left: 0.45em; vertical-align: 0.2em; text-decoration: none; transition: opacity 0.2s, color 0.2s; }
+.theme:hover h3 .tlink, .theme h3 .tlink:focus-visible, .panel h2:hover .tlink, .panel h2 .tlink:focus-visible { opacity: 0.9; }
 .theme h3 .tlink:hover { color: var(--c); opacity: 1; }
-@media (hover: none) { .theme h3 .tlink { opacity: 0.7; } }
+.panel h2 .tlink:hover { color: var(--link); opacity: 1; }
+@media (hover: none) { .theme h3 .tlink, .panel h2 .tlink { opacity: 0.7; } }

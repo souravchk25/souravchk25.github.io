@@ -1,6 +1,6 @@
 <!-- Talks panel. Content lives in _data/talks.yml; this file only lays it out.
      Each card shows its paper's drawn thumbnail (_includes/thumbs/<paper id>.html), which plays on hover. -->
-<h2>Talks</h2>
+<h2>Talks{% include section-link.html id="talks" %}</h2>
 <p class="panel-intro">Slides for each talk are linked below. I am adding short recorded walkthroughs over time, and a play button marks the talks that have one.</p>
 <div class="cards talks">
 {%- for t in site.data.talks -%}

@@ -7,6 +7,6 @@
     <p class="authors">{{ p.authors | replace: site.data.profile.name, me }}{% if p.equal %} <small>*equal contribution</small>{% endif %}</p>
     {% if p.venue %}<p class="venue">{{ p.venue }}{% if p.abbr %}<span class="abbr">{{ p.abbr }}</span>{% endif %}</p>{% endif %}
     {% if p.tldr %}<p class="tldr j">{{ p.tldr }}</p>{% endif %}
-    <p class="res-links">{% for l in p.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}{% if p.note %}<span class="na">{{ p.note }}</span>{% endif %}</p>
+    <p class="res-links">{% for l in p.links %}<a href="{% if l.url contains '://' %}{{ l.url }}{% else %}{{ l.url | relative_url }}{% endif %}">{{ l.label }}</a>{% endfor %}{% if p.note %}<span class="na">{{ p.note }}</span>{% endif %}</p>
   </div>
 </div>

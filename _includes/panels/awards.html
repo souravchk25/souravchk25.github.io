@@ -1,7 +1,7 @@
 <!-- Awards panel. Content lives in _data/awards.yml; this file only lays it out:
      three headline cards, then every other award as a tile in three columns, then service. -->
 {%- assign A = site.data.awards -%}
-<h2>Awards</h2>
+<h2>Awards{% include section-link.html id="awards" %}</h2>
 <p class="panel-intro">{{ A.intro }}</p>
 
 <div class="aw-hi">
