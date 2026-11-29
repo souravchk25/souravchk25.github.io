@@ -5,12 +5,15 @@ layout: default
   One page per home-page section (Research, Talks, Teaching, ...), at /<id>/, for links from LinkedIn and elsewhere.
   The page is a stub in sections/ (front matter: layout: section, section: <id>, permalink, description).
   It shows the section exactly as the home page does (_includes/panels/<id>.html), with a way home.
+  Ways out: the name and the Home link (top right) go to the home page; at the end, the previous and next section
+  that has its own page, and "Back to the home page" (which opens this section on the home page).
   The share preview is images/share/section-<id>.png, set in _includes/page-meta.html.
 {%- endcomment -%}
 {%- assign sec = site.data.sections | where: "id", page.section | first -%}
 <header class="pp-top">
   <a class="pp-name" href="{{ '/' | relative_url }}">{{ site.data.profile.name }}</a>
   <nav class="pp-crumb" aria-label="You are here"><a href="{{ '/#' | append: sec.id | relative_url }}">{{ sec.heading | default: sec.title | escape }}</a> on the home page</nav>
+  <a class="pp-home" href="{{ '/' | relative_url }}"><i class="fa-solid fa-house" aria-hidden="true"></i>Home</a>
   {%- if site.landing.theme_switch %}{% include theme-switch.html %}{% endif %}
 </header>
 
@@ -20,7 +23,24 @@ layout: default
   </section>
 </div>
 
-<p class="pp-back sp-back"><a href="{{ '/' | relative_url }}">Back to the home page</a></p>
+{%- comment -%} the previous and next section that has its own page, in the order of _data/sections.yml, then the way home {%- endcomment -%}
+{%- assign sp = "" | split: "" -%}
+{%- for x in site.data.sections %}{% assign xp = site.pages | where: "section", x.id | first %}{% if xp %}{% assign sp = sp | push: x %}{% endif %}{% endfor -%}
+{%- assign prev = nil -%}{%- assign next = nil -%}
+{%- for x in sp %}{% if x.id == sec.id %}{% assign i = forloop.index0 %}{% endif %}{% endfor -%}
+{%- if i > 0 %}{% assign pi = i | minus: 1 %}{% assign prev = sp[pi] %}{% endif -%}
+{%- assign ni = i | plus: 1 %}{% if ni < sp.size %}{% assign next = sp[ni] %}{% endif %}
+<div class="sp-end">
+  <nav class="nv-pager" aria-label="More of this site">
+    {%- if prev %}{% assign xp = site.pages | where: "section", prev.id | first %}
+    <a class="nv-prev" style="--c: {{ prev.color }}" href="{{ xp.url | relative_url }}"><small>Previous section</small><b>{{ prev.heading | default: prev.title | escape }}</b></a>
+    {%- else %}<span></span>{% endif %}
+    {%- if next %}{% assign xp = site.pages | where: "section", next.id | first %}
+    <a class="nv-next" style="--c: {{ next.color }}" href="{{ xp.url | relative_url }}"><small>Next section</small><b>{{ next.heading | default: next.title | escape }}</b></a>
+    {%- endif %}
+  </nav>
+  <p class="nv-home"><a href="{{ '/#' | append: sec.id | relative_url }}">Back to the home page</a></p>
+</div>
 {% include footer.html %}
 {%- unless sec.id == 'research' %}
 {%- comment -%} drawn paper thumbnails (Talks cards); on Research the first thread's include loads this already {%- endcomment %}

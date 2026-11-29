@@ -569,3 +569,8 @@ div.lec-art { cursor: default; }
 .theme h3 .tlink:hover { color: var(--c); opacity: 1; }
 .panel h2 .tlink:hover { color: var(--link); opacity: 1; }
 @media (hover: none) { .theme h3 .tlink, .panel h2 .tlink { opacity: 0.7; } }
+
+/* a soft fade between pages of the site (Chrome, Edge, Safari 18.2+; other browsers load the page as usual) */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.3s; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }

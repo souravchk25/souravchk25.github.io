@@ -6,12 +6,15 @@ layout: default
   Title from _data/themes.yml; question, text and figure from _includes/themes/<id>.html; papers from _data/papers.yml.
   A paper's title links to its own page (papers/<id>.html) when there is one, else to its url:, else it has no link.
   The share preview is images/share/thread-<id>.png, set in _includes/page-meta.html.
+  Ways out: the name and the Home link (top right) go to the home page; at the end, the previous and next thread,
+  "Back to the home page" (which opens Research on the home page at this thread) and "All five threads".
 {%- endcomment -%}
 {%- assign t = site.data.themes | where: "id", page.thread | first -%}
 {%- assign me = '<span class="me">' | append: site.data.profile.name | append: '</span>' -%}
 <header class="pp-top">
   <a class="pp-name" href="{{ '/' | relative_url }}">{{ site.data.profile.name }}</a>
   <nav class="pp-crumb" aria-label="You are here"><a href="{{ '/#research' | relative_url }}">Research</a><span aria-hidden="true">/</span>{{ t.short }}</nav>
+  <a class="pp-home" href="{{ '/' | relative_url }}"><i class="fa-solid fa-house" aria-hidden="true"></i>Home</a>
   {%- if site.landing.theme_switch %}{% include theme-switch.html %}{% endif %}
 </header>
 
@@ -38,7 +41,20 @@ layout: default
   </div>
   {%- endif %}
 
-  <p class="pp-back"><a href="{{ '/' | relative_url }}">Back to the home page</a><a href="{{ '/#research' | relative_url }}">All research</a></p>
+  {%- comment -%} the previous and next thread in the order of _data/themes.yml, then the way home {%- endcomment -%}
+  {%- assign th = site.data.themes -%}{%- assign prev = nil -%}{%- assign next = nil -%}
+  {%- for x in th %}{% if x.id == t.id %}{% assign i = forloop.index0 %}{% endif %}{% endfor -%}
+  {%- if i > 0 %}{% assign pi = i | minus: 1 %}{% assign prev = th[pi] %}{% endif -%}
+  {%- assign ni = i | plus: 1 %}{% if ni < th.size %}{% assign next = th[ni] %}{% endif %}
+  <nav class="nv-pager" aria-label="More research">
+    {%- if prev %}{% assign xp = site.pages | where: "thread", prev.id | first %}
+    <a class="nv-prev th{{ prev.color }}" href="{% if xp %}{{ xp.url | relative_url }}{% else %}{{ '/#t-' | append: prev.id | relative_url }}{% endif %}"><small>Previous thread</small><b>{{ prev.short }}</b></a>
+    {%- else %}<span></span>{% endif %}
+    {%- if next %}{% assign xp = site.pages | where: "thread", next.id | first %}
+    <a class="nv-next th{{ next.color }}" href="{% if xp %}{{ xp.url | relative_url }}{% else %}{{ '/#t-' | append: next.id | relative_url }}{% endif %}"><small>Next thread</small><b>{{ next.short }}</b></a>
+    {%- endif %}
+  </nav>
+  <p class="nv-home"><a href="{{ '/#t-' | append: t.id | relative_url }}">Back to the home page</a><a href="{{ '/#research' | relative_url }}">All five threads</a></p>
 </main>
 {% include footer.html %}
 {%- unless t.id == 'graphs' %}
