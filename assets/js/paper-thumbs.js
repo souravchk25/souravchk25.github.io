@@ -11,7 +11,7 @@
 (function () {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
-  var S = {"NODES": [[34, 46], [94, 18], [160, 34], [214, 86], [164, 140], [98, 116], [36, 122]], "CAND": [[0, 1], [1, 2], [2, 3], [0, 6], [6, 5], [5, 4], [4, 3], [1, 5], [2, 4], [0, 5]], "AST": 3, "ONSET": [[0, 4, 8, 9], [0, 3, 6, 8], [1, 5, 9, 3], [2, 7, 4, 0], [6, 1, 9, 4], [5, 2, 3, 7], [4, 8, 0, 1], [4, 2, 9, 7], [5, 7, 3, 1], [8, 5, 0, 9], [8, 2, 3, 7], [6, 4, 1, 9], [2, 5, 0, 3]], "PATH": [0, 1, 2, 3, 4, 5, 6, 5, 4, 4, 4, 3, 3], "SIGMA": 6};
+  var S = {"NODES": [[72.0, 41.1], [122.0, 17.0], [172.0, 41.1], [184.4, 95.2], [149.8, 138.7], [94.2, 138.7], [59.6, 95.2]], "CAND": [[0, 1], [1, 2], [2, 3], [0, 6], [6, 5], [5, 4], [4, 3], [1, 5], [2, 4], [0, 5]], "AST": 3, "ONSET": [[0, 4, 8, 9], [0, 3, 6, 8], [1, 5, 9, 3], [2, 7, 4, 0], [6, 1, 9, 4], [5, 2, 3, 7], [4, 8, 0, 1], [4, 2, 9, 7], [5, 7, 3, 1], [8, 5, 0, 9], [8, 2, 3, 7], [6, 4, 1, 9], [2, 5, 0, 3]], "PATH": [0, 1, 2, 3, 4, 5, 6, 5, 4, 4, 4, 3, 3], "SIGMA": 6};
   var C = { learner: '#d97000', best: '#a0124b', ink: '#1c1a17', edge: '#a39c8e', rule: '#e2dacb', card: '#fffdf8', paper: '#fbf8f1',
             bestSoft: '#f8dde6', teal: '#00819b', tealSoft: '#d5ecf0', off: '#cfc6b4' };
   function el(n, a, p) { var e = document.createElementNS(NS, n); for (var q in a) if (a[q] != null) e.setAttribute(q, a[q]); if (p) p.appendChild(e); return e; }
@@ -38,7 +38,7 @@
 
   /* ---------- FMAB ---------- */
   function fmab(svg) {
-    var P = S.NODES.map(function (q) { return [q[0] * 0.85 + 14.5, q[1] * 0.85 + 2]; }), LAST = S.PATH.length - 1;
+    var P = S.NODES.map(function (q) { return [q[0] * 0.86 + 15.1, q[1] * 0.86 - 5.7]; }), LAST = S.PATH.length - 1;
     var eg = el('g', {}, svg), tg = el('g', {}, svg), ng = el('g', {}, svg), top = el('g', {}, svg);
     var edges = S.CAND.map(function (e) { return el('line', { x1: P[e[0]][0], y1: P[e[0]][1], x2: P[e[1]][0], y2: P[e[1]][1] }, eg); });
     P.forEach(function (q, n) { node(ng, q[0], q[1], n === S.AST, 7.5); });
@@ -65,7 +65,7 @@
 
   /* ---------- Local walks (CDC) ---------- */
   function local(svg) {
-    var P = S.NODES.map(function (q) { return [q[0] * 0.78 + 23, q[1] * 0.78 - 4]; });
+    var P = S.NODES.map(function (q) { return [q[0] * 0.8 + 22.4, q[1] * 0.8 - 4.8]; });
     var GOODP = [1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0], W = 5, N = GOODP.length;
     var GOOD = [[0, 1, 2, 3, 4, 5, 6, 8], [0, 2, 4, 6, 7, 8, 9, 1], [1, 3, 5, 6, 7, 8, 9, 2]], BAD = [[7], [1, 4], [9], [3], [5, 2], [8], [0]];
     var on = [], gi = 0, bi = 0; GOODP.forEach(function (g) { on.push(g ? GOOD[gi++ % 3] : BAD[bi++ % BAD.length]); });
@@ -96,7 +96,7 @@
 
   /* ---------- Dynamic graphs (workshop): recurrent reachability ---------- */
   function dyn(svg) {
-    var P = S.NODES.map(function (q) { return [q[0] * 0.78 + 23, q[1] * 0.78 - 4]; }), A = 4;
+    var P = S.NODES.map(function (q) { return [q[0] * 0.8 + 22.4, q[1] * 0.8 - 4.8]; }), A = 4;
     /* 3 blocks of A = 4 rounds; each round has 2 edges, so every single graph is disconnected.
        Blocks 1 and 3: the union over the block is connected. Block 2: a* stays isolated, so its union is not. */
     var ON = [[0, 4], [1, 6], [3, 8], [5, 2],   [0, 7], [9], [4, 1], [3, 8],   [2, 9], [5, 0], [6, 3], [1, 7]], N = ON.length, NB = N / A;

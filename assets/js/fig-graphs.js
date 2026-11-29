@@ -2,11 +2,14 @@
    a: the usual bandit (complete graph). b: arms come and go, round by round (availability table).
    c: the highlighted row as that round's graph G_t. One checked run (script.py): every move uses an
    edge that is open in that round, every arm is visited before the commit, and after it the learner
-   waits two rounds at arm 5 while the edge to the best arm is closed. Straight edges throughout. */
+   waits two rounds at arm 5 while the edge to the best arm is closed. Straight edges throughout.
+   The seven arms sit on a regular ring (radius 64 around (122, 81), arm 2 at the top), so panel a is the complete graph
+   drawn as all chords of a heptagon, and in panel c the cycle 1-2-...-7 is the rim and the three extra edges are chords
+   that do not cross. */
 (function () {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
-  var S = {"NODES": [[34, 46], [94, 18], [160, 34], [214, 86], [164, 140], [98, 116], [36, 122]], "CAND": [[0, 1], [1, 2], [2, 3], [0, 6], [6, 5], [5, 4], [4, 3], [1, 5], [2, 4], [0, 5]], "AST": 3, "ONSET": [[0, 4, 8, 9], [0, 3, 6, 8], [1, 5, 9, 3], [2, 7, 4, 0], [6, 1, 9, 4], [5, 2, 3, 7], [4, 8, 0, 1], [4, 2, 9, 7], [5, 7, 3, 1], [8, 5, 0, 9], [8, 2, 3, 7], [6, 4, 1, 9], [2, 5, 0, 3]], "PATH": [0, 1, 2, 3, 4, 5, 6, 5, 4, 4, 4, 3, 3], "SIGMA": 6};
+  var S = {"NODES": [[72.0, 41.1], [122.0, 17.0], [172.0, 41.1], [184.4, 95.2], [149.8, 138.7], [94.2, 138.7], [59.6, 95.2]], "CAND": [[0, 1], [1, 2], [2, 3], [0, 6], [6, 5], [5, 4], [4, 3], [1, 5], [2, 4], [0, 5]], "AST": 3, "ONSET": [[0, 4, 8, 9], [0, 3, 6, 8], [1, 5, 9, 3], [2, 7, 4, 0], [6, 1, 9, 4], [5, 2, 3, 7], [4, 8, 0, 1], [4, 2, 9, 7], [5, 7, 3, 1], [8, 5, 0, 9], [8, 2, 3, 7], [6, 4, 1, 9], [2, 5, 0, 3]], "PATH": [0, 1, 2, 3, 4, 5, 6, 5, 4, 4, 4, 3, 3], "SIGMA": 6};
   var NODES = S.NODES, CAND = S.CAND, AST = S.AST, ONSET = S.ONSET, PATH = S.PATH, SIGMA = S.SIGMA, LAST = PATH.length - 1;
   var MU = [0.38, 0.52, 0.3, 0.9, 0.46, 0.6, 0.42];
   var C = { learner: '#d97000', best: '#a0124b', ink: '#1c1a17', muted: '#4f4a42', edge: '#a39c8e', rule: '#e2dacb',
