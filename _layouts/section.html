@@ -1,0 +1,36 @@
+---
+layout: default
+---
+{%- comment -%}
+  One page per home-page section (Research, Talks, Teaching, ...), at /<id>/, for links from LinkedIn and elsewhere.
+  The page is a stub in sections/ (front matter: layout: section, section: <id>, permalink, description).
+  It shows the section exactly as the home page does (_includes/panels/<id>.html), with a way home.
+  The share preview is images/share/section-<id>.png, set in _includes/page-meta.html.
+{%- endcomment -%}
+{%- assign sec = site.data.sections | where: "id", page.section | first -%}
+<header class="pp-top">
+  <a class="pp-name" href="{{ '/' | relative_url }}">{{ site.data.profile.name }}</a>
+  <nav class="pp-crumb" aria-label="You are here"><a href="{{ '/#' | append: sec.id | relative_url }}">{{ sec.title }}</a> on the home page</nav>
+  {%- if site.landing.theme_switch %}{% include theme-switch.html %}{% endif %}
+</header>
+
+<div class="panels sp">
+  <section class="panel on" id="{{ sec.id }}">
+    {% include panels/{{ sec.id }}.html %}
+  </section>
+</div>
+
+<p class="pp-back sp-back"><a href="{{ '/' | relative_url }}">Back to the home page</a></p>
+{% include footer.html %}
+{%- unless sec.id == 'research' %}
+{%- comment -%} drawn paper thumbnails (Talks cards); on Research the first thread's include loads this already {%- endcomment %}
+<script defer src="{{ '/assets/js/paper-thumbs.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+{%- endunless %}
+{%- unless sec.id == 'talks' %}
+{%- comment -%} recordings in other sections (Teaching) open in the Talks player {%- endcomment %}
+<dialog class="talk-player" id="talk-player" aria-label="Talk recording">
+  <div class="tp-head"><b class="tp-title"></b><button type="button" class="tp-close" aria-label="Close">×</button></div>
+  <div class="tp-body"></div>
+</dialog>
+<script src="{{ '/assets/js/talks.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+{%- endunless %}

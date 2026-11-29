@@ -1,9 +1,12 @@
 {%- comment -%}
-  Title, description and share preview for paper pages (layout: paper) and thread pages (layout: thread).
+  Title, description and share preview for paper pages (layout: paper), thread pages (layout: thread) and
+  section pages (layout: section).
   Used by _includes/head.html in place of {% seo %} on those pages.
   Paper pages: title and TL;DR from _data/papers.yml, image images/share/<id>.png.
   Thread pages: title from _data/themes.yml, the thread's question (the <p class="q"> line of _includes/themes/<id>.html)
   as the description, image images/share/thread-<id>.png.
+  Section pages: title from _data/sections.yml (the card reads "<name>: <section>"), description from the stub's
+  front matter, image images/share/section-<id>.png.
   A page's front matter can override with description: or image:.
 {%- endcomment -%}
 {%- if page.paper -%}
@@ -12,6 +15,13 @@
   {%- assign desc = page.description | default: p.tldr -%}
   {%- capture img %}/images/share/{{ p.id }}.png{% endcapture -%}
   {%- assign kind = 'article' -%}
+{%- elsif page.section -%}
+  {%- assign sec = site.data.sections | where: "id", page.section | first -%}
+  {%- assign ttl = sec.title -%}
+  {%- assign ogt = site.data.profile.name | append: ': ' | append: sec.title -%}
+  {%- assign desc = page.description -%}
+  {%- capture img %}/images/share/section-{{ sec.id }}.png{% endcapture -%}
+  {%- assign kind = 'website' -%}
 {%- else -%}
   {%- assign t = site.data.themes | where: "id", page.thread | first -%}
   {%- assign ttl = t.title -%}
@@ -22,6 +32,7 @@
   {%- assign kind = 'website' -%}
 {%- endif -%}
 {%- if page.image %}{% assign img = page.image %}{% endif -%}
+{%- assign ogt = ogt | default: ttl -%}
 {%- assign desc = desc | strip_html | strip_newlines | strip | escape -%}
 <title>{{ ttl | escape }} | {{ site.title }}</title>
 <meta name="description" content="{{ desc }}">
@@ -30,14 +41,14 @@
 <meta property="og:type" content="{{ kind }}">
 <meta property="og:site_name" content="{{ site.title }}">
 <meta property="og:locale" content="en">
-<meta property="og:title" content="{{ ttl | escape }}">
+<meta property="og:title" content="{{ ogt | escape }}">
 <meta property="og:description" content="{{ desc }}">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta property="og:image" content="{{ img | absolute_url }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
-<meta property="og:image:alt" content="A drawing for {{ ttl | escape }}">
+<meta property="og:image:alt" content="A drawing for {{ ogt | escape }}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ ttl | escape }}">
+<meta name="twitter:title" content="{{ ogt | escape }}">
 <meta name="twitter:description" content="{{ desc }}">
 <meta name="twitter:image" content="{{ img | absolute_url }}">

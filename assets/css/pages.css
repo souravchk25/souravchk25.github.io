@@ -42,3 +42,7 @@
 .tp h1 { color: var(--c); margin-bottom: 0.2rem; }
 .tp .plist { margin-top: 1rem; }
 .pp-thread > h2 a { color: inherit; }
+
+/* section pages (layout: section, /research/, /talks/, /teaching/): the home page's panel, full width */
+.panels.sp { margin-top: 0; padding-top: 0; border-top: 0; padding-bottom: 0.5rem; }
+.sp-back { margin: 0.5rem 0 1.4rem; }

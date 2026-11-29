@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{% if page.paper or page.thread %}{% include page-meta.html %}{% else %}{% seo %}{% endif %}
+{% if page.paper or page.thread or page.section %}{% include page-meta.html %}{% else %}{% seo %}{% endif %}
 <link rel="icon" type="image/png" href="{{ '/images/cu-logo.png' | relative_url }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="{{ '/assets/css/figures.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <link rel="stylesheet" href="{{ '/assets/css/themes.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <link rel="stylesheet" href="{{ '/assets/css/art.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-{% if page.paper or page.thread %}<link rel="stylesheet" href="{{ '/assets/css/pages.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
+{% if page.paper or page.thread or page.section %}<link rel="stylesheet" href="{{ '/assets/css/pages.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
 <script src="{{ '/assets/js/theme.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script>
   /* math: Computer Modern, as in al-folio; $...$ for inline math */
