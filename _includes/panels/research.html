@@ -9,7 +9,8 @@
     <p class="panel-intro j">Five threads, one question: what can be learned from feedback that is partial, local, biased, or late? Each thread starts with the idea and ends with its papers. Papers marked <span class="badge b-rev">under review</span> are preprints.</p>
     {% for t in site.data.themes %}
     <article class="theme th{{ t.color }}" id="t-{{ t.id }}">
-      <h3>{{ t.title }}</h3>
+      {%- assign tpage = site.pages | where: "thread", t.id | first %}
+      <h3>{{ t.title }}{% if tpage %}<a class="tlink" href="{{ tpage.url | relative_url }}" title="Open this thread on its own page (for sharing)" aria-label="{{ t.title }}: open this thread on its own page"><i class="fa-solid fa-link" aria-hidden="true"></i></a>{% endif %}</h3>
       {% include themes/{{ t.id }}.html %}
       {% assign tp = site.data.papers | where: "theme", t.id %}
       {% if tp.size > 0 %}

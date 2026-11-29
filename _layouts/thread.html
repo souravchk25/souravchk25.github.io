@@ -1,0 +1,46 @@
+---
+layout: default
+---
+{%- comment -%}
+  One page per research thread, at /research/<id>/. The page is a stub in research/ (front matter: layout: thread, thread: <id>, permalink).
+  Title from _data/themes.yml; question, text and figure from _includes/themes/<id>.html; papers from _data/papers.yml.
+  A paper's title links to its own page (papers/<id>.html) when there is one, else to its url:, else it has no link.
+  The share preview is images/share/thread-<id>.png, set in _includes/page-meta.html.
+{%- endcomment -%}
+{%- assign t = site.data.themes | where: "id", page.thread | first -%}
+{%- assign me = '<span class="me">' | append: site.data.profile.name | append: '</span>' -%}
+<header class="pp-top">
+  <a class="pp-name" href="{{ '/' | relative_url }}">{{ site.data.profile.name }}</a>
+  <nav class="pp-crumb" aria-label="You are here"><a href="{{ '/#research' | relative_url }}">Research</a><span aria-hidden="true">/</span>{{ t.short }}</nav>
+  {%- if site.landing.theme_switch %}{% include theme-switch.html %}{% endif %}
+</header>
+
+<main class="pp tp theme th{{ t.color }}" id="t-{{ t.id }}">
+  <h1>{{ t.title }}</h1>
+  {% include themes/{{ t.id }}.html %}
+  {%- assign tp = site.data.papers | where: "theme", t.id -%}
+  {%- if tp.size > 0 %}
+  <div class="plist">
+    <h4>Papers</h4>
+    {%- for p in tp %}
+    {%- assign pp = site.pages | where: "paper", p.id | first %}
+    <div class="paper">
+      <div class="pthumb{% if p.thumb_style == 'drawn' %} clean{% endif %}">{% include thumbs/{{ p.id }}.html %}</div>
+      <div>
+        <h5>{% if pp %}<a href="{{ pp.url | relative_url }}">{{ p.title }}</a>{% elsif p.url %}<a href="{{ p.url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}{% for b in p.badges %}<span class="badge b-{{ b.type }}">{{ b.text }}</span>{% endfor %}</h5>
+        <p class="authors">{{ p.authors | replace: site.data.profile.name, me }}{% if p.equal %} <small>*equal contribution</small>{% endif %}</p>
+        {% if p.venue %}<p class="venue">{{ p.venue }}{% if p.abbr %}<span class="abbr">{{ p.abbr }}</span>{% endif %}</p>{% endif %}
+        {% if p.tldr %}<p class="tldr j">{{ p.tldr }}</p>{% endif %}
+        <p class="res-links">{% for l in p.links %}{% if l.url contains '://' %}<a href="{{ l.url }}">{{ l.label }}</a>{% else %}<a href="{{ l.url | prepend: '/' | replace: '//', '/' | relative_url }}">{{ l.label }}</a>{% endif %}{% endfor %}{% if p.note %}<span class="na">{{ p.note }}</span>{% endif %}</p>
+      </div>
+    </div>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+
+  <p class="pp-back"><a href="{{ '/' | relative_url }}">Back to the home page</a><a href="{{ '/#research' | relative_url }}">All research</a></p>
+</main>
+{% include footer.html %}
+{%- unless t.id == 'graphs' %}
+<script defer src="{{ '/assets/js/paper-thumbs.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+{%- endunless %}

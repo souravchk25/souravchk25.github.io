@@ -29,7 +29,9 @@
     url: https://arxiv.org/abs/2602.17315
   - label: PDF
     url: https://arxiv.org/pdf/2602.17315
-  note: slides and video soon
+  - label: Slides
+    url: /files/talks/flickering-bandits-l4dc-2026.pdf
+  note: video soon
 - id: local-walks
   thumb_style: drawn
   theme: graphs
@@ -73,7 +75,8 @@
     url: https://arxiv.org/abs/2602.16966
   - label: PDF
     url: https://arxiv.org/pdf/2602.16966
-  note: slides soon
+  - label: Slides
+    url: /files/talks/locality-marl-2026.pdf
 - id: comm-delay-marl
   thumb_style: drawn
   theme: marl
@@ -139,6 +142,8 @@
     url: https://arxiv.org/abs/2508.19466
   - label: IEEE
     url: https://ieeexplore.ieee.org/document/11312562
+  - label: Slides
+    url: /files/talks/incentivized-lipschitz-cdc-2025.pdf
 - id: incentivized-nonstationary
   thumb_style: drawn
   theme: cont
@@ -155,6 +160,10 @@
     url: https://ieeexplore.ieee.org/document/10644966
   - label: M.S. thesis
     url: files/ms_thesis.pdf
+  - label: Slides
+    url: /files/talks/incentivized-nonstationary-acc-2024.pdf
+  - label: Video
+    url: /files/talks/incentivized-nonstationary-acc-2024.mp4
 - id: quantum-nonstationary
   thumb_style: drawn
   theme: quantum
