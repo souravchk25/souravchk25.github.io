@@ -6,6 +6,7 @@
 {%- endcomment -%}
 {%- assign spage = site.pages | where: "section", include.id | first -%}
 {%- if spage and page.section != include.id -%}
-{%- assign stitle = site.data.sections | where: "id", include.id | map: "title" | first -%}
+{%- assign ssec = site.data.sections | where: "id", include.id | first -%}
+{%- assign stitle = ssec.heading | default: ssec.title | escape -%}
 <a class="tlink" href="{{ spage.url | relative_url }}" title="Open {{ stitle }} on its own page (for sharing)" aria-label="{{ stitle }}: open this section on its own page"><i class="fa-solid fa-link" aria-hidden="true"></i></a>
 {%- endif -%}

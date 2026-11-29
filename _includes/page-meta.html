@@ -17,8 +17,8 @@
   {%- assign kind = 'article' -%}
 {%- elsif page.section -%}
   {%- assign sec = site.data.sections | where: "id", page.section | first -%}
-  {%- assign ttl = sec.title -%}
-  {%- assign ogt = site.data.profile.name | append: ': ' | append: sec.title -%}
+  {%- assign ttl = sec.heading | default: sec.title -%}
+  {%- assign ogt = site.data.profile.name | append: ': ' | append: ttl -%}
   {%- assign desc = page.description -%}
   {%- capture img %}/images/share/section-{{ sec.id }}.png{% endcapture -%}
   {%- assign kind = 'website' -%}

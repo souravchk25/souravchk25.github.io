@@ -1,5 +1,6 @@
 # The map tiles, left to right. Each tile opens _includes/panels/<id>.html.
 #   accent: border colour class (c1 ... c9), color: icon colour, glyph: drawing id from _includes/art/tile-drawings.html (d-research ... d-misc), or an icon id from _includes/icons.html (g-...)
+#   heading: optional longer name for the section's heading, its own page and its LinkedIn card (the tile keeps title)
 
 - id: research
   title: Research
@@ -8,6 +9,7 @@
   accent: c1
 - id: talks
   title: Talks
+  heading: Talks & Presentations
   glyph: d-talks
   color: var(--t4)
   accent: c4
