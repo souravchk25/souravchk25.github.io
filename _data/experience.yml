@@ -14,7 +14,7 @@ roles:
     with: Hosted by [Steven Low](http://netlab.caltech.edu/) and [Adam Wierman](https://adamwierman.com/)
     points:
       - '**Multi-agent RL over large networks.** Decentralized learning methods whose cost stays local as the number of agents grows, built on our spectral theory of [locality](#t-marl).'
-      - '**Communication delay at scale.** How delayed information between agents changes learning in networked MARL, with Adam Wierman (under review).'
+      - '**Communication delay at scale.** How delayed information between agents changes learning in networked MARL (under review).'
       - '**Talks.** Flickering Multi-Armed Bandits and Locality in Scalable MARL, to the RSRG and FALCON groups.'
 
   - org: University of Colorado Boulder
