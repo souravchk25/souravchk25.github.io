@@ -353,6 +353,7 @@ html[data-chips="off"] .glance { display: none; }
 /* **bold** in the intro and the news is an honor, shown in the award colour; in the job note it marks a role */
 .news strong { color: var(--award); font-weight: 700; }
 .news strong.plain { color: var(--ink); }
+.news .tada { font-size: 0.9em; line-height: 1; }
 .intro-prose strong { color: var(--ink); font-weight: 700; }
 .intro-prose a { font-weight: 700; }
 .intro-prose strong.aw { color: var(--award); }  /* award names: crimson, unlike the black keyword bold */

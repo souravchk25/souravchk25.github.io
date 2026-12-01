@@ -1,6 +1,6 @@
 # News, newest first. The box shows about six items and scrolls for the rest.
 #   date:  shown as written, e.g. "Jun 2026"
-#   kind:  sets the small icon and its colour: paper (champagne glasses, acceptances), bp (trophy, best paper), award (medal),
+#   kind:  sets the small icon and its colour: paper (page, acceptances), bp (trophy, best paper), award (medal),
 #          talk (microphone), teach (chalkboard), life (flag, milestones)
 #   theme: optional; links [[Paper title]] in text to that research theme, in its colour.
 #          To link papers from different themes in one item, write [[<theme id>:Paper title]]
@@ -8,9 +8,11 @@
 #   text:  Markdown. **bold** is shown in the award colour; **bold**{: .plain} is plain black bold
 #          (put the text in single quotes when it uses {: }).
 #          [text](url) is a normal link.
+#   celebrate: true adds a 🎉 at the end. Keep it for the few biggest items.
 
 - date: Dec 2026
   kind: paper
+  celebrate: true
   text: 'Two papers accepted at AAAI 2027: [[cont:Decentralized Lipschitz Bandits with Proximity Collisions]] and [[quantum:Non-Stationary Quantum Bandits under a Variation Budget]].'
 - date: Nov 2026
   kind: award
@@ -24,6 +26,7 @@
   text: '[[Learning from Local Walks on Dynamic Graphs]] accepted at IEEE CDC 2026.'
 - date: Jun 2026
   kind: bp
+  celebrate: true
   theme: graphs
   text: '[[Flickering Multi-Armed Bandits]] won the **Best Paper Runner-Up** award (1 of 2) at L4DC 2026, with an oral talk.'
 - date: May 2026

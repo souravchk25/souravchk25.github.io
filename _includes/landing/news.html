@@ -15,7 +15,7 @@
         {%- capture open %}<a class="ptitle th{{ th.color }}" href="#t-{{ n.theme }}">{% endcapture %}
         {%- assign t = t | replace: '[[', open %}
       {%- endif %}
-      <li><time>{{ n.date }}</time><span>{% case n.kind %}{% when "paper" %}{% assign ic = "champagne-glasses" %}{% assign lb = "Paper accepted" %}{% when "bp" %}{% assign ic = "trophy" %}{% assign lb = "Best paper" %}{% when "award" %}{% assign ic = "award" %}{% assign lb = "Award" %}{% when "talk" %}{% assign ic = "microphone" %}{% assign lb = "Talk" %}{% when "teach" %}{% assign ic = "chalkboard-user" %}{% assign lb = "Teaching" %}{% else %}{% assign ic = "flag" %}{% assign lb = "Milestone" %}{% endcase %}<i class="kind k-{{ n.kind }} fa-solid fa-{{ ic }}" title="{{ lb }}" aria-hidden="true"></i>{{ t | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></li>
+      <li><time>{{ n.date }}</time><span>{% case n.kind %}{% when "paper" %}{% assign ic = "file-lines" %}{% assign lb = "Paper accepted" %}{% when "bp" %}{% assign ic = "trophy" %}{% assign lb = "Best paper" %}{% when "award" %}{% assign ic = "award" %}{% assign lb = "Award" %}{% when "talk" %}{% assign ic = "microphone" %}{% assign lb = "Talk" %}{% when "teach" %}{% assign ic = "chalkboard-user" %}{% assign lb = "Teaching" %}{% else %}{% assign ic = "flag" %}{% assign lb = "Milestone" %}{% endcase %}<i class="kind k-{{ n.kind }} fa-solid fa-{{ ic }}" title="{{ lb }}" aria-hidden="true"></i>{{ t | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% if n.celebrate %}&nbsp;<span class="tada" aria-hidden="true">🎉</span>{% endif %}</span></li>
       {%- endfor %}
     </ul>
   </div>
