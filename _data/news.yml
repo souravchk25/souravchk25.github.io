@@ -1,6 +1,7 @@
 # News, newest first. The box shows about six items and scrolls for the rest.
 #   date:  shown as written, e.g. "Jun 2026"
-#   kind:  colour of the dot: paper, bp (best paper), award, talk, teach, life
+#   kind:  sets the small icon and its colour: paper (champagne glasses, acceptances), bp (trophy, best paper), award (medal),
+#          talk (microphone), teach (chalkboard), life (flag, milestones)
 #   theme: optional; links [[Paper title]] in text to that research theme, in its colour.
 #          To link papers from different themes in one item, write [[<theme id>:Paper title]]
 #          (theme ids are in _data/themes.yml) and leave theme: out.
@@ -8,6 +9,9 @@
 #          (put the text in single quotes when it uses {: }).
 #          [text](url) is a normal link.
 
+- date: Dec 2026
+  kind: paper
+  text: 'Two papers accepted at AAAI 2027: [[cont:Decentralized Lipschitz Bandits with Proximity Collisions]] and [[quantum:Non-Stationary Quantum Bandits under a Variation Budget]].'
 - date: Nov 2026
   kind: award
   text: Received the **Ralph J. Slutz Student Excellence Award**.

@@ -120,11 +120,10 @@
   thumb_style: drawn
   theme: cont
   title: Decentralized Lipschitz Bandits with Proximity Collisions
-  badges:
-  - type: rev
-    text: under review
   authors: Sourav Chakraborty*, Amit Kiran Rege*, Lijun Chen
   equal: true
+  venue: 41st Annual AAAI Conference on Artificial Intelligence, Montréal
+  abbr: AAAI 2027
   tldr: 'Agents collide when they come within $\rho$ of each other. ConfigZoom keeps one shared adaptive partition and plays points inside its cells, so placements close to the collision distance stay available; in the worst case its regret matches a centralized lower bound up to log factors.'
   note: arXiv link soon
 - id: incentivized-lipschitz
@@ -168,10 +167,9 @@
   thumb_style: drawn
   theme: quantum
   title: Non-Stationary Quantum Bandits under a Variation Budget
-  badges:
-  - type: rev
-    text: under review
   authors: Jiarui Hu, Sourav Chakraborty, Lijun Chen
+  venue: 41st Annual AAAI Conference on Artificial Intelligence, Montréal
+  abbr: AAAI 2027
   tldr: 'Rewards drift within a variation budget $V_T$. Restarting a stationary quantum learner every $\sqrt{KT/V_T}$ rounds gives dynamic regret $\tilde O(\sqrt{K V_T T})$, below the classical $(K V_T)^{1/3} T^{2/3}$, with a matching lower bound and a variant that learns the window.'
   note: arXiv link soon
 - id: quantum-regret-bounds

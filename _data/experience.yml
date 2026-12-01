@@ -28,8 +28,8 @@ roles:
     points:
       - '**Scalable multi-agent RL.** Showed that locality in decentralized MARL depends on the policy, with a spectral condition under which agents plan with nearby agents only and the error decays exponentially in the communication radius (L4DC ''26).'
       - '**Bandits on dynamic graphs.** Introduced [Flickering Multi-Armed Bandits](#t-graphs), where an evolving random graph limits which arms the learner can reach, with near-optimal regret and a matching lower bound (Best Paper Runner-Up and Oral, L4DC ''26); follow-ups on learnability under local movement (NeurIPS ''25 workshop) and local explore-then-commit under sliding-window mixing (IEEE CDC ''26).'
-      - '**Continuous, multi-agent, and incentivized bandits.** [Algorithms](#t-cont) that pay myopic agents to explore despite payment-biased feedback (IEEE ACC ''24, IEEE CDC ''25), a communication-free multi-player protocol over continuous actions with near-optimal regret (AISTATS ''26), and its extension to proximity collisions (under review).'
-      - '**LLMs and quantum bandits.** The mathematical analysis for [kernelized linear attention](#t-fm) over symmetric cones, and two papers on [quantum bandit](#t-quantum) regret (all under review).'
+      - '**Continuous, multi-agent, and incentivized bandits.** [Algorithms](#t-cont) that pay myopic agents to explore despite payment-biased feedback (IEEE ACC ''24, IEEE CDC ''25), a communication-free multi-player protocol over continuous actions with near-optimal regret (AISTATS ''26), and its extension to proximity collisions (AAAI ''27).'
+      - '**LLMs and quantum bandits.** The mathematical analysis for [kernelized linear attention](#t-fm) over symmetric cones (under review), and two papers on [quantum bandit](#t-quantum) regret, one at AAAI ''27 and one under review.'
       - '**End to end.** I lead projects from problem formulation through proofs, writing, and rebuttals with my co-authors.'
 
   - org: Flipkart
