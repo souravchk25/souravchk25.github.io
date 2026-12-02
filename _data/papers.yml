@@ -47,6 +47,8 @@
     url: https://arxiv.org/abs/2607.10571
   - label: PDF
     url: files/cdc-graph.pdf
+  - label: Slides
+    url: /files/talks/local-walks-cdc-2026.pdf
 - id: dynamic-graphs-workshop
   thumb_style: drawn
   theme: graphs

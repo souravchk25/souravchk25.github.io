@@ -10,6 +10,11 @@
 #
 # Adding a recording later is one line: put `video:` (and `length:`) on the talk.
 
+- title: Learning from Local Walks on Dynamic Graphs
+  where: Short talk, IEEE CDC 2026, Honolulu
+  paper: local-walks
+  slides: /files/talks/local-walks-cdc-2026.pdf
+
 - title: Flickering Multi-Armed Bandits
   where: Oral, L4DC 2026, Los Angeles; invited, Caltech CMS
   paper: fmab
