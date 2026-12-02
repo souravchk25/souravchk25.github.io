@@ -575,3 +575,12 @@ div.lec-art { cursor: default; }
 @view-transition { navigation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.3s; }
 @media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
+
+
+/* ---- 404 page: Langton's ant (404.html) ---- */
+.nf { display: grid; grid-template-columns: minmax(15rem, 25rem) 1fr; gap: 2.6rem; align-items: center; min-height: 78vh; padding: 2rem 0; }
+.nf-crumb { font-family: var(--sans); font-size: 0.82rem; font-weight: 700; margin: 0 0 1rem; }
+.nf .name { margin-bottom: 0.6rem; }
+.nf-ant { font-size: 0.88rem; color: var(--muted); }
+.nf .ant { display: block; width: 100%; height: auto; max-height: 74vh; }
+@media (max-width: 760px) { .nf { grid-template-columns: 1fr; gap: 1.4rem; min-height: 0; } }

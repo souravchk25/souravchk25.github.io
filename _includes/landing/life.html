@@ -1,0 +1,10 @@
+{%- comment -%}
+  Conway's Game of Life on a strip at the very end of the home page. Switch: landing.life in _config.yml (dots, grid or false).
+  Drawn by assets/js/life.js in the page's colours, so it follows the theme switch. It runs only while it is on screen,
+  and stays still (with a Play button) for readers who prefer reduced motion. A click drops a glider.
+{%- endcomment -%}
+<div class="life" data-style="{{ site.landing.life }}">
+  <canvas aria-hidden="true"></canvas>
+  <p class="life-cap"><span>Conway's Game of Life: each cell lives or dies by counting its eight neighbors. Click anywhere to drop a glider.</span><button type="button" class="life-play" aria-pressed="false">Pause</button></p>
+</div>
+<script src="{{ '/assets/js/life.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

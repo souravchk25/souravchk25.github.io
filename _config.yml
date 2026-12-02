@@ -28,6 +28,7 @@ landing:
   fit_first_screen: true  # on tall windows, add room so the line under the map sits at the bottom
   hands: true             # the robot hand and the human hand at the top of the right column
   theme_switch: true      # the three colour dots beside the hands (warm, Science, Tufte)
+  life: dots              # Conway's Game of Life at the very end of the home page: dots, grid, or false
 
 # ---------------------------------------------------------------- analytics (delete a line to turn it off)
 analytics:

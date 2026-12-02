@@ -33,4 +33,5 @@ image: /images/share/home.png   # preview image when the site is shared on Linke
     {% endfor %}
   </div>
 
+  {% if site.landing.life %}{% include landing/life.html %}{% endif %}
   {% include footer.html %}

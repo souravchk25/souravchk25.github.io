@@ -23,3 +23,9 @@ html[data-theme="tufte"] .tsw [data-theme-pick="tufte"] { box-shadow: 0 0 0 1.5p
 
 /* the sketch beside the random fact */
 .fact-sk { flex: none; width: 80px; height: 44px; margin: -0.15rem 0.6rem -0.15rem 0; color: var(--fun); }
+
+/* ---- The Game of Life strip at the very end of the home page (_includes/landing/life.html) ---- */
+.life { margin: 2.4rem 0 0; }
+.life canvas { display: block; width: 100%; cursor: crosshair; }
+.life-cap { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 0.35rem 0 0; font-family: var(--sans); font-size: 0.72rem; color: var(--muted); }
+.life-play { font: inherit; font-weight: 700; color: var(--link); background: none; border: 0; padding: 0; cursor: pointer; white-space: nowrap; }

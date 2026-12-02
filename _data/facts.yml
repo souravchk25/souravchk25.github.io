@@ -2,22 +2,35 @@
 # Keep each under about 120 characters (two lines), or the slot grows for all of them.
 #   text:   the fact; simple HTML such as <sup> is fine
 #   source: optional, shown small in parentheses
-#   sketch: optional drawing beside the fact, an id from _includes/art/fact-sketches.html (erdos, cricket, bandit, plane, walk, riffle, fan)
+#   link:   optional address of something to read; the source becomes that link (or "read" if there is no source)
+#   video:  optional address of a film; shown as "film" in the same parentheses
+#   sketch: optional drawing beside the fact, an id from _includes/art/fact-sketches.html
+#           (erdos, cricket, bandit, plane, walk, riffle, fan, menace, theseus)
+#   Links inside text work too, as in the first fact. Count the source and "film" toward the 120 characters.
 
 - text: 'My <a href="https://en.wikipedia.org/wiki/Erd%C5%91s_number">Erdős number</a> is 4 and my <a href="https://www.csauthors.net/sourav-chakraborty-009/">Dijkstra number</a> is 5: four coauthor links from Paul Erdős, five from Edsger Dijkstra.'
   sketch: erdos
 - text: I played cricket for a local club near home, and later for Flipkart's corporate team.
   sketch: cricket
-- text: Thompson sampling dates to 1933, nineteen years before Robbins posed the bandit problem in 1952.
+- text: 'Thompson sampling dates to <a href="https://doi.org/10.1093/biomet/25.3-4.285">1933</a>, nineteen years before Robbins posed the bandit problem in <a href="https://doi.org/10.1090/S0002-9904-1952-09620-8">1952</a>.'
   sketch: bandit
 - text: In World War II the bandit problem so drained Allied analysts that someone proposed dropping it on Germany.
   source: Whittle, 1979
+  link: https://doi.org/10.1111/j.2517-6161.1979.tb01068.x
   sketch: plane
 - text: A random walk on a 2D grid always comes home. In 3D it escapes for good about 66% of the time.
   source: Pólya, 1921
+  link: https://mathworld.wolfram.com/PolyasRandomWalkConstants.html
   sketch: walk
 - text: Seven riffle shuffles are enough to mix a 52-card deck.
   source: Bayer and Diaconis, 1992
+  link: https://doi.org/10.1214/aoap/1177005705
   sketch: riffle
 - text: A deck has about 8 × 10<sup>67</sup> orders, so a well-shuffled one is almost surely in an order never seen before.
+  link: https://math.hmc.edu/funfacts/?p=226
   sketch: fan
+- text: 'In 1961 Donald Michie built <a href="https://en.wikipedia.org/wiki/Matchbox_Educable_Noughts_and_Crosses_Engine">MENACE</a>, a tic-tac-toe player that learned by reward, from 304 matchboxes and colored beads.'
+  sketch: menace
+- text: 'In 1950 Claude Shannon built <a href="https://www.technologyreview.com/2018/12/19/138508/mighty-mouse/">Theseus</a>, a mouse that learned a maze with telephone relays hidden under the floor.'
+  video: https://www.youtube.com/watch?v=_9_AEVQ_p74
+  sketch: theseus

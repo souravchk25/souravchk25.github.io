@@ -122,7 +122,13 @@ if (!still) {
   var data = document.getElementById('facts-data'), f = document.getElementById('fact');
   if (!data || !f) return;
   var raw = JSON.parse(data.textContent);
-  var facts = raw.map(function (x) { return x.text + (x.source ? ' <small>(' + x.source + ')</small>' : ''); });
+  function aref(u, t) { return '<a href="' + u + '">' + t + '</a>'; }
+  var facts = raw.map(function (x) {
+    var bits = [];
+    if (x.source) bits.push(x.link ? aref(x.link, x.source) : x.source); else if (x.link) bits.push(aref(x.link, 'read'));
+    if (x.video) bits.push(aref(x.video, 'film'));
+    return x.text + (bits.length ? ' <small>(' + bits.join('; ') + ')</small>' : '');
+  });
   var i = 0, box = document.getElementById('fact-box'), btn = document.getElementById('next-fact');
   var use = document.getElementById('fact-sk-use'), sk = use ? use.parentNode : null;
   function sketch(k) {
