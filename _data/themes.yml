@@ -7,7 +7,7 @@
 #   glyph:  icon id from _includes/icons.html
 
 - id: graphs
-  tag: Arm availability
+  tag: Multi-armed bandits
   short: Bandits with changing arm availability
   title: Bandits with changing arm availability
   color: 1
@@ -25,13 +25,13 @@
   color: 4
   glyph: g-net
 - id: cont
-  tag: Continuous and incentivized
+  tag: Continuous and incentivized bandits
   short: Continuous and incentivized bandits
   title: Continuous, multi-agent, and incentivized bandits
   color: 3
   glyph: g-curve
 - id: quantum
-  tag: Quantum
+  tag: Quantum bandits
   short: Quantum bandits
   title: Quantum bandits
   color: 5

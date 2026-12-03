@@ -49,10 +49,17 @@ a.pn:hover { text-decoration: none; box-shadow: 0 0 0 3px var(--soft); }
 .plist-wrap .pub > .pbody { grid-area: body; min-width: 0; }
 .plist-wrap .pub.is-start { background: color-mix(in srgb, var(--soft) 55%, transparent); }
 .pub:target { box-shadow: 0 0 0 2px var(--c); }
-.pub .authors { font-size: 0.86rem; }
-.pub .venue { margin: 0.05rem 0 0.2rem; }
-.pub .venue .abbr { margin-left: 0; }
-.pshort { font-size: 0.93rem; margin: 0 0 0.15rem; }
+/* the text side is set about 12% smaller than the Research cards; the thumbnail keeps its size */
+.pub .ptop { display: flex; align-items: flex-start; gap: 0.75rem; }
+.pub .ptop h5 { flex: 1 1 auto; min-width: 0; font-size: 0.89rem; }
+.pub .ptop .abbr { flex: none; margin: 0.12rem 0 0; font-size: 0.68rem; }
+.pub .badge { font-size: 0.64rem; }
+.pub .authors { font-size: 0.77rem; }
+.pub .venue { font-size: 0.78rem; margin: 0.02rem 0 0.18rem; }
+.pub .venue i { font-style: italic; }
+.pshort { font-size: 0.83rem; margin: 0 0 0.12rem; }
+.pub .tldr { font-size: 0.83rem; }
+.pub .res-links { font-size: 0.71rem; }
 .pub .tldr { display: none; }
 .pub.open .tldr { display: block; }
 .pub.open .pshort { display: none; }
@@ -72,4 +79,6 @@ a.pn:hover { text-decoration: none; box-shadow: 0 0 0 3px var(--soft); }
   .plist-wrap .pub { grid-template-columns: 1.75rem minmax(0, 1fr); grid-template-areas: "n body"; gap: 0.7rem; }
   .plist-wrap .pub > .pthumb { display: none; }
   .ptag { margin-left: 0; flex-basis: 100%; }
+  .pub .ptop { flex-direction: column; gap: 0.15rem; }
+  .pub .ptop .abbr { order: 2; margin: 0 0 0.1rem; }
 }
