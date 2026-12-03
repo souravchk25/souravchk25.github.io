@@ -2,6 +2,9 @@
 # (https://fontawesome.com/search?ic=brands for brands). url: cv means the CV file set in _config.yml.
 # An entry with `emails:` instead of `url:` becomes a menu of addresses.
 
+- label: Publications
+  url: /publications/
+  icon: fa-solid fa-book-open
 - label: CV
   url: cv
   icon: fa-regular fa-file-lines

@@ -167,6 +167,7 @@ details.more > div { font-size: 0.94rem; padding: 0.4rem 0 0 0.8rem; border-left
 
 .plist { margin-top: 0.4rem; }
 .plist > h4 { font-family: var(--sans); font-size: 0.84rem; font-weight: 700; color: var(--c); margin: 0 0 0.4rem; }
+.plist > h4 .plist-all { font-weight: 400; font-size: 0.76rem; margin-left: 0.7rem; }
 .paper { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 0.95rem; padding: 0.5rem 0; align-items: start; }
 .pthumb { background: var(--soft); border-radius: 6px; aspect-ratio: 16 / 10; display: grid; place-items: center; overflow: hidden; }
 .pthumb svg { width: 88%; height: 88%; overflow: visible; }

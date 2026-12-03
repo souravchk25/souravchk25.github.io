@@ -20,7 +20,7 @@
         </div>
       </details></li>
       {%- else %}
-      <li><a href="{% if l.url == 'cv' %}{{ site.cv | relative_url }}{% else %}{{ l.url }}{% endif %}"><i class="{{ l.icon }}" aria-hidden="true"></i>{{ l.label }}</a></li>
+      <li><a href="{% if l.url == 'cv' %}{{ site.cv | relative_url }}{% elsif l.url contains '://' %}{{ l.url }}{% else %}{{ l.url | relative_url }}{% endif %}"><i class="{{ l.icon }}" aria-hidden="true"></i>{{ l.label }}</a></li>
       {%- endif %}
       {%- endfor %}
     </ul>

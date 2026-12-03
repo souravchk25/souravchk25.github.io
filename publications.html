@@ -1,0 +1,58 @@
+---
+layout: default
+pubs: true
+permalink: /publications/
+title: Publications
+description: "All of Sourav Chakraborty's papers in one list, newest first, numbered as in his CV."
+---
+{%- comment -%}
+  Every paper on one page, numbered as in the CV (1 is the oldest). Papers: _data/papers.yml. Threads: _data/themes.yml.
+  Without JavaScript the list is newest first. With it, assets/js/pubs.js adds the order, grouping, thread and
+  Start here filters, and keeps them in the address (/publications/?t=graphs&order=old), so a thread page can link
+  to its own papers here. Ways out: the name and Home (top right) go to the home page; each paper's thread label
+  goes to that thread's page; at the end, Research and the way home.
+{%- endcomment -%}
+{%- assign papers = site.data.papers | sort: "n" | reverse -%}
+{%- assign nstart = site.data.papers | where: "start", true | size -%}
+<header class="pp-top">
+  <a class="pp-name" href="{{ '/' | relative_url }}">{{ site.data.profile.name }}</a>
+  <nav class="pp-crumb" aria-label="You are here">Publications</nav>
+  <a class="pp-home" href="{{ '/' | relative_url }}"><i class="fa-solid fa-house" aria-hidden="true"></i>Home</a>
+  {%- if site.landing.theme_switch %}{% include theme-switch.html %}{% endif %}
+</header>
+
+<main class="pubs">
+  <h1>Publications</h1>
+  <p class="pubs-intro">The complete list of my papers, numbered as in my <a href="{{ site.cv | relative_url }}">CV</a>.{% if nstart > 0 %} A shaded paper is the one to start with in its thread.{% endif %} The ideas behind them are on the <a href="{{ '/research/' | relative_url }}">Research</a> page; <a href="https://scholar.google.com/citations?user=19m6XE4AAAAJ">Google Scholar</a> may lag behind this list.</p>
+
+  <div class="pctl" id="pctl" hidden>
+    <button type="button" class="pctl-tog" aria-expanded="false">Order and filter<span class="pcount-m"></span></button>
+    <div class="pctl-row">
+      <div class="seg" data-k="order" role="group" aria-label="Order"><button type="button" data-v="new">Newest first</button><button type="button" data-v="old">Oldest first</button></div>
+      <div class="seg" data-k="group" role="group" aria-label="Group"><button type="button" data-v="year">By year</button><button type="button" data-v="thread">By thread</button></div>
+      {%- if nstart > 0 %}
+      <button type="button" class="tog startbtn" aria-pressed="false" title="Show only the paper to start with in each thread"><span class="pn mini"></span>Start here</button>
+      {%- endif %}
+    </div>
+    <div class="pctl-row tchips" role="group" aria-label="Threads">
+      {%- for t in site.data.themes %}
+      <button type="button" class="tchip th{{ t.color }}" data-t="{{ t.id }}" aria-pressed="false" title="{{ t.title }}"><span class="dot"></span>{{ t.tag | default: t.short }}</button>
+      {%- endfor %}
+      <span class="pcount" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <div class="plist-wrap" id="plist">
+    {%- for p in papers %}
+    {% include pubs/entry.html p=p %}
+    {%- endfor %}
+  </div>
+  <p class="pempty" hidden>No paper matches these filters. <button type="button" class="pclear">Clear the filters</button></p>
+
+  <p class="nv-home"><a href="{{ '/research/' | relative_url }}">Research, thread by thread</a><a href="{{ '/' | relative_url }}">Back to the home page</a></p>
+</main>
+{% include footer.html %}
+{%- capture threads -%}{ {%- for t in site.data.themes %}{% assign tp = site.pages | where: "thread", t.id | first %}"{{ t.id }}": { "title": {{ t.title | jsonify }}, "color": {{ t.color }}, "glyph": "{{ t.glyph }}", "url": "{% if tp %}{{ tp.url | relative_url }}{% else %}{{ '/#t-' | append: t.id | relative_url }}{% endif %}" }{% unless forloop.last %},{% endunless %}{% endfor -%} }{%- endcapture %}
+<script id="pubs-threads" type="application/json">{{ threads }}</script>
+<script defer src="{{ '/assets/js/paper-thumbs.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script defer src="{{ '/assets/js/pubs.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

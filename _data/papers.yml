@@ -8,8 +8,16 @@
 #   thumb_style: drawn for thumbnails drawn by assets/js/paper-thumbs.js (no tinted box behind them)
 #   tldr:    one or two sentences
 #   links:   label and url for each button; note: grey text after the links, e.g. "arXiv link soon"
+#   n:       the paper's number, the same as in the CV (1 is the oldest; a new paper takes the next number)
+#   year:    the venue's year (the preprint's year while under review)
+#   start:   true marks the one paper to read first in its thread ("Start here" on the Publications page); leave it out everywhere to drop the highlight
+#   short:   the one-line summary on the Publications page (Summary opens the tldr)
 
 - id: fmab
+  n: 6
+  year: 2026
+  start: true
+  short: 'Arms on a graph that rewires every round, and the learner can only step to a neighbor.'
   thumb_style: drawn
   theme: graphs
   title: Flickering Multi-Armed Bandits
@@ -33,6 +41,9 @@
     url: /files/talks/flickering-bandits-l4dc-2026.pdf
   note: video soon
 - id: local-walks
+  n: 7
+  year: 2026
+  short: 'Rewards seen only where the learner stands on a changing graph; local explore-then-commit still learns.'
   thumb_style: drawn
   theme: graphs
   title: Learning from Local Walks on Dynamic Graphs with Bandit Feedback
@@ -50,6 +61,9 @@
   - label: Slides
     url: /files/talks/local-walks-cdc-2026.pdf
 - id: dynamic-graphs-workshop
+  n: 3
+  year: 2025
+  short: 'When can a learner that moves locally on a changing graph learn at all?'
   thumb_style: drawn
   theme: graphs
   title: Bandit Learning on Dynamic Graphs
@@ -63,6 +77,10 @@
   - label: OpenReview
     url: https://openreview.net/forum?id=1kSkM0IF7K
 - id: locality-marl
+  n: 5
+  year: 2026
+  start: true
+  short: 'A spectral condition on the policy certifies when agents can plan with a small neighborhood.'
   thumb_style: drawn
   theme: marl
   title: A Unified Framework for Locality in Scalable MARL
@@ -80,6 +98,9 @@
   - label: Slides
     url: /files/talks/locality-marl-2026.pdf
 - id: comm-delay-marl
+  n: 11
+  year: 2026
+  short: 'What delayed messages between agents do to what networked MARL can learn.'
   thumb_style: drawn
   theme: marl
   title: Characterizing the Impact of Communication Delay in Networked Multi-Agent Reinforcement Learning
@@ -91,6 +112,10 @@
   tldr: What delayed messages between agents do to what networked MARL can learn.
   note: arXiv link soon
 - id: kata
+  n: 12
+  year: 2026
+  start: true
+  short: 'Linear attention''s recall read as sphere packing; PSD features over symmetric cones enlarge the state for free.'
   thumb_style: drawn
   theme: fm
   title: 'Kernelized Linear Attention: Breaking the Capacity Wall with Symmetric Cones'
@@ -104,6 +129,10 @@
   - label: arXiv
     url: https://arxiv.org/abs/2607.17419
 - id: multi-agent-lipschitz
+  n: 4
+  year: 2026
+  start: true
+  short: 'Players share a continuous action space without talking; the coordination cost does not grow with $T$.'
   thumb_style: drawn
   theme: cont
   title: Multi-Agent Lipschitz Bandits
@@ -119,6 +148,9 @@
   - label: PDF
     url: https://arxiv.org/pdf/2602.16965
 - id: proximity-collisions
+  n: 9
+  year: 2027
+  short: 'Agents collide within $\rho$ of each other; one shared adaptive partition keeps close placements available.'
   thumb_style: drawn
   theme: cont
   title: Decentralized Lipschitz Bandits with Proximity Collisions
@@ -129,6 +161,9 @@
   tldr: 'Agents collide when they come within $\rho$ of each other. ConfigZoom keeps one shared adaptive partition and plays points inside its cells, so placements close to the collision distance stay available; in the worst case its regret matches a centralized lower bound up to log factors.'
   note: arXiv link soon
 - id: incentivized-lipschitz
+  n: 2
+  year: 2025
+  short: 'Paying myopic agents to explore a continuous space when the payments bias their feedback.'
   thumb_style: drawn
   theme: cont
   title: Incentivized Lipschitz Bandits
@@ -146,6 +181,9 @@
   - label: Slides
     url: /files/talks/incentivized-lipschitz-cdc-2025.pdf
 - id: incentivized-nonstationary
+  n: 1
+  year: 2024
+  short: 'Incentivized exploration when rewards change abruptly or drift. Grew out of my M.S. thesis.'
   thumb_style: drawn
   theme: cont
   title: Incentivized Exploration in Non-stationary Stochastic Bandits
@@ -166,6 +204,10 @@
   - label: Video
     url: /files/talks/incentivized-nonstationary-acc-2024.mp4
 - id: quantum-nonstationary
+  n: 8
+  year: 2027
+  start: true
+  short: 'Restarting a quantum learner beats the classical dynamic-regret rate, with a matching lower bound.'
   thumb_style: drawn
   theme: quantum
   title: Non-Stationary Quantum Bandits under a Variation Budget
@@ -175,6 +217,9 @@
   tldr: 'Rewards drift within a variation budget $V_T$. Restarting a stationary quantum learner every $\sqrt{KT/V_T}$ rounds gives dynamic regret $\tilde O(\sqrt{K V_T T})$, below the classical $(K V_T)^{1/3} T^{2/3}$, with a matching lower bound and a variant that learns the window.'
   note: arXiv link soon
 - id: quantum-regret-bounds
+  n: 10
+  year: 2026
+  short: 'Matching $\log T$ lower bounds for quantum bandits; quantum memory between stages does not help.'
   thumb_style: drawn
   theme: quantum
   title: On Regret Bounds of Quantum Bandit Algorithms

@@ -1,0 +1,21 @@
+{%- comment -%}
+  One paper on the Publications page: number, picture, title, authors, venue tag, the one-line summary
+  (Summary opens the longer tldr), links, and the thread it belongs to. Fields: _data/papers.yml.
+{%- endcomment -%}
+{%- assign p = include.p -%}
+{%- assign t = site.data.themes | where: "id", p.theme | first -%}
+{%- assign tpage = site.pages | where: "thread", p.theme | first -%}
+{%- assign rev = false %}{% for b in p.badges %}{% if b.type == 'rev' %}{% assign rev = true %}{% endif %}{% endfor -%}
+{%- assign me = '<span class="me">' | append: site.data.profile.name | append: '</span>' -%}
+<article class="pub paper th{{ t.color }}{% if p.start %} is-start{% endif %}{% if rev %} is-rev{% endif %}" id="p{{ p.n }}" data-n="{{ p.n }}" data-year="{{ p.year }}" data-t="{{ p.theme }}"{% if p.start %} data-start="1"{% endif %}{% if rev %} data-rev="1"{% endif %}>
+  <a class="pn" href="#p{{ p.n }}" title="Paper {{ p.n }}{% if rev %}, under review{% endif %}{% if p.start %}, the one to start with in this thread{% endif %}">{{ p.n }}</a>
+  <div class="pthumb clean">{% include thumbs/{{ p.id }}.html %}</div>
+  <div class="pbody">
+    <h5>{% if p.url %}<a href="{{ p.url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}{% for b in p.badges %}<span class="badge b-{{ b.type }}">{{ b.text }}</span>{% endfor %}</h5>
+    <p class="authors">{{ p.authors | replace: site.data.profile.name, me }}{% if p.equal %} <small>*equal contribution</small>{% endif %}</p>
+    <p class="venue"><span class="abbr" title="{{ p.venue | default: 'Preprint' }}">{% if p.abbr %}{{ p.abbr }}{% else %}Preprint {{ p.year }}{% endif %}</span></p>
+    {% if p.short %}<p class="pshort">{{ p.short }}</p>{% endif %}
+    {% if p.tldr %}<p class="tldr j">{{ p.tldr }}</p>{% endif %}
+    <p class="res-links">{% for l in p.links %}<a href="{% if l.url contains '://' %}{{ l.url }}{% else %}{{ l.url | prepend: '/' | replace: '//', '/' | relative_url }}{% endif %}">{{ l.label }}</a>{% endfor %}{% if p.note %}<span class="na">{{ p.note }}</span>{% endif %}{% if p.tldr %}<button type="button" class="psum" aria-expanded="false">Summary</button>{% endif %}<a class="ptag" href="{% if tpage %}{{ tpage.url | relative_url }}{% else %}{{ '/#t-' | append: p.theme | relative_url }}{% endif %}" title="Read the thread: {{ t.title }}"><span class="dot"></span>{{ t.tag | default: t.short }}</a></p>
+  </div>
+</article>
