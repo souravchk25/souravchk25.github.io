@@ -1,4 +1,4 @@
-/* Publications page: order, grouping, and the thread and Start here filters.
+/* Publications page: order, one list or grouped by thread, and the thread and Start here filters.
    The state lives in the address (?order=old&group=thread&t=graphs,marl&start=1), so any combination
    can be linked to, e.g. /publications/?t=quantum. Without JavaScript the page is the list, newest first. */
 (function () {
@@ -9,7 +9,7 @@
   var order = Object.keys(TH);
   var items = [].slice.call(wrap.querySelectorAll('.pub'));
   var empty = document.querySelector('.pempty'), count = ctl.querySelector('.pcount'), startBtn = ctl.querySelector('.startbtn');
-  var st = { order: 'new', group: 'year', t: [], start: false };
+  var st = { order: 'new', group: 'all', t: [], start: false };
   var q = new URLSearchParams(location.search);
   if (q.get('order') === 'old') st.order = 'old';
   if (q.get('group') === 'thread') st.group = 'thread';
@@ -19,22 +19,16 @@
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function match(it) { return (!st.t.length || st.t.indexOf(it.dataset.t) >= 0) && (!st.start || it.dataset.start === '1'); }
   function header(key) {
-    var h = el('h3', 'pg-h');
-    if (st.group === 'thread') {
-      var t = TH[key];
-      h.className += ' th' + t.color;
-      h.innerHTML = '<svg aria-hidden="true"><use href="#' + t.glyph + '"/></svg><span class="pg-t">' + t.title + '</span>' +
-        '<a class="pg-read" href="' + t.url + '">Read the thread</a>';
-    } else {
-      h.innerHTML = '<span class="pg-t">' + (key === 'rev' ? 'Under review' : key) + '</span>';
-    }
+    var t = TH[key], h = el('h3', 'pg-h th' + t.color);
+    h.innerHTML = '<svg aria-hidden="true"><use href="#' + t.glyph + '"/></svg><span class="pg-t">' + t.title + '</span>' +
+      '<a class="pg-read" href="' + t.url + '">Read the thread</a>';
     return h;
   }
   function render() {
     var list = items.slice().sort(function (a, b) { return (st.order === 'new' ? -1 : 1) * (a.dataset.n - b.dataset.n); });
     var groups = [], byKey = {};
     list.forEach(function (it) {
-      var k = st.group === 'thread' ? it.dataset.t : (it.dataset.rev ? 'rev' : it.dataset.year);
+      var k = st.group === 'thread' ? it.dataset.t : 'all';
       if (!byKey[k]) { byKey[k] = []; groups.push(k); }
       byKey[k].push(it);
     });
@@ -43,8 +37,8 @@
     wrap.className = 'plist-wrap g-' + st.group;
     var shown = 0;
     groups.forEach(function (k) {
-      var g = el('section', 'pg' + (k === 'rev' ? ' pg-rev' : '')), h = header(k), vis = 0;
-      g.appendChild(h);
+      var g = el('section', 'pg'), vis = 0;
+      if (st.group === 'thread') g.appendChild(header(k));
       byKey[k].forEach(function (it) { var ok = match(it); it.hidden = !ok; if (ok) vis++; g.appendChild(it); });
       g.hidden = !vis;
       shown += vis;
