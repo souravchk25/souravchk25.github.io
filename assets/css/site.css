@@ -115,7 +115,7 @@ html[data-themehead="label"] .glance-head .hint, html[data-themehead="none"] .gl
 .news li { display: grid; grid-template-columns: 4.1rem 1fr; gap: 0.6rem; padding: 0.16rem 0; font-size: 0.93rem; line-height: 1.38; }
 .news time { font-family: var(--sans); font-size: 0.76rem; color: var(--muted); padding-top: 0.12rem; font-variant-numeric: tabular-nums; }
 .news .kind { display: inline-block; width: 1.05em; margin-right: 0.3rem; font-size: 0.8em; text-align: center; vertical-align: 0.02em; }
-.k-teach { color: var(--t6); } .k-paper { color: var(--link); } .k-award { color: var(--award); } .k-bp { color: var(--gold-ink); } .k-life { color: var(--t3); } .k-talk { color: var(--t4); }
+.k-teach { color: var(--t6); } .k-paper { color: var(--link); } .k-award { color: var(--award); } .k-bp { color: var(--gold-ink); } .k-life { color: var(--t3); } .k-talk { color: var(--t4); } .k-degree { color: var(--t5); } .k-job { color: var(--t1); } .k-service { color: var(--t4); }
 /* all news in one window of fixed height: newest on top, older ones a scroll away */
 .news-win { position: relative; }
 .news-scroll { height: calc(13.9rem + var(--air)); overflow-y: auto; overscroll-behavior: contain; padding-right: 0.45rem; scrollbar-width: thin; scrollbar-color: var(--edge) transparent; }
@@ -396,7 +396,7 @@ html[data-chips="off"] .glance { display: none; }
 /* ---------- emphasis in Markdown text ---------- */
 /* **bold** in the intro and the news is an honor, shown in the award colour; in the job note it marks a role */
 .news strong { color: var(--award); font-weight: 700; }
-.news strong.plain { color: var(--ink); }
+.news strong.plain { color: var(--ink); font-size: inherit; } /* .plain is also the list class, which sets a size */
 .news .tada { font-size: 0.9em; line-height: 1; }
 .intro-prose strong { color: var(--ink); font-weight: 700; }
 .intro-prose a { font-weight: 700; }

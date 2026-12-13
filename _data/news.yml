@@ -1,7 +1,8 @@
 # News, newest first. The box shows about six items and scrolls for the rest.
 #   date:  shown as written, e.g. "Jun 2026"
 #   kind:  sets the small icon and its colour: paper (page, acceptances), bp (trophy, best paper), award (medal),
-#          talk (microphone), teach (chalkboard), life (flag, milestones)
+#          talk (microphone), teach (chalkboard), degree (graduation cap), job (briefcase),
+#          service (people), life (flag, other milestones)
 #   theme: optional; links [[Paper title]] in text to that research theme, in its colour.
 #          To link papers from different themes in one item, write [[<theme id>:Paper title]]
 #          (theme ids are in _data/themes.yml) and leave theme: out.
@@ -19,7 +20,7 @@
   text: Received the **Ralph J. Slutz Student Excellence Award**.
 - date: Oct 2026
   kind: award
-  text: Travel award to present at IEEE CDC 2026 in Honolulu.
+  text: Received a **travel award** to present at IEEE CDC 2026 in Honolulu.
 - date: Jul 2026
   kind: paper
   theme: graphs
@@ -30,11 +31,11 @@
   theme: graphs
   text: '[[Flickering Multi-Armed Bandits]] won the **Best Paper Runner-Up** award (1 of 2) at L4DC 2026, with an oral talk.'
 - date: May 2026
-  kind: life
+  kind: job
   text: 'Joined **Caltech**{: .plain} CMS as a visiting student researcher, and gave talks on both L4DC papers to RSRG and FALCON.'
 - date: Feb 2026
   kind: life
-  text: Defended my PhD thesis proposal.
+  text: 'Defended my **Ph.D. thesis proposal**{: .plain}.'
 - date: Jan 2026
   kind: paper
   theme: cont
@@ -52,41 +53,41 @@
   text: '[[Incentivized Lipschitz Bandits]] accepted at IEEE CDC 2025.'
 - date: Dec 2024
   kind: life
-  text: Passed the CS PhD preliminary exam.
+  text: 'Passed the CS Ph.D. **preliminary exam**{: .plain}.'
 - date: Mar 2024
   kind: teach
-  text: Reappointed as a department Lead TA for 2024–25.
+  text: 'Reappointed as a department **Lead TA**{: .plain} for 2024–25.'
 - date: Jan 2024
   kind: paper
   theme: cont
   text: My first paper, [[Incentivized Exploration in Non-stationary Stochastic Bandits]], accepted at IEEE ACC 2024.
 - date: Aug 2023
   kind: talk
-  text: Guest lecture on bandits for the Fall 2023 Advanced ML course.
+  text: 'Gave a **guest lecture on bandits**{: .plain} in the Fall 2023 Advanced Machine Learning course.'
 - date: Mar 2023
-  kind: life
-  text: Elected student representative to the CS Graduate Committee.
+  kind: service
+  text: 'Elected student representative to the **CS Graduate Committee**{: .plain}.'
 - date: Mar 2023
   kind: teach
-  text: Reappointed as a department Lead TA for 2023–24.
+  text: 'Reappointed as a department **Lead TA**{: .plain} for 2023–24.'
 - date: Aug 2022
-  kind: life
-  text: Started my PhD in CS at the University of Colorado Boulder.
+  kind: degree
+  text: 'Started my Ph.D. in Computer Science at the **University of Colorado Boulder**{: .plain}.'
 - date: May 2022
   kind: award
   text: Finished my M.S. with the **Lloyd Botway Award**, the department's highest honor for a graduating master's student.
 - date: Apr 2022
   kind: life
-  text: Defended my [master's thesis](/files/ms_thesis.pdf), and was selected as a department Lead TA.
+  text: 'Defended my [master''s thesis](/files/ms_thesis.pdf), and was selected as a department **Lead TA**{: .plain}.'
 - date: Feb 2022
-  kind: life
-  text: Offered a place in the CS PhD program at Colorado, starting Fall 2022.
+  kind: degree
+  text: 'Admitted to the **CS Ph.D. program**{: .plain} at Colorado, starting Fall 2022.'
 - date: Aug 2019
-  kind: life
-  text: Started my M.S. in CS at Colorado.
+  kind: degree
+  text: 'Started my M.S. in Computer Science at **CU Boulder**{: .plain}.'
 - date: Dec 2016
-  kind: life
-  text: Joined Flipkart in Bangalore as a software engineer.
+  kind: job
+  text: 'Joined **Flipkart**{: .plain} in Bangalore as a software engineer on search systems.'
 - date: Jun 2016
-  kind: life
-  text: Finished my B.E. at BIT Mesra.
+  kind: degree
+  text: 'Finished my Bachelor of Engineering at **BIT Mesra**{: .plain}.'
