@@ -1,16 +1,17 @@
 # The row of links under your name. icon is a Font Awesome class
 # (https://fontawesome.com/search?ic=brands for brands). url: cv means the CV file set in _config.yml.
+# On the home page they fill two rows column by column: 1st and 2nd entries in the first column, and so on.
 # An entry with `emails:` instead of `url:` becomes a menu of addresses.
 
 - label: Publications
   url: /publications/
   icon: fa-solid fa-book-open
-- label: CV
-  url: cv
-  icon: fa-regular fa-file-lines
 - label: Google Scholar
   url: https://scholar.google.com/citations?user=19m6XE4AAAAJ
   icon: fa-brands fa-google-scholar
+- label: CV
+  url: cv
+  icon: fa-regular fa-file-lines
 - label: LinkedIn
   url: https://www.linkedin.com/in/souravchk/
   icon: fa-brands fa-linkedin

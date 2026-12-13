@@ -4,16 +4,16 @@ home: true
 image: /images/share/home.png   # preview image when the site is shared on LinkedIn, Slack, email (the hands from the header)
 ---
 {%- comment -%}
-  The homepage: landing (intro, news, whimsy), theme cards, the map, then one panel per tile.
-  Text lives in _data/ and _includes/landing/intro.md; switches live in _config.yml.
+  The homepage, sized to fit one screen: the landing (name card and introduction on the left; job note, news and
+  whimsy on the right), then the map. A tile opens its section below the map (nothing is open at first), and the
+  learner on the graph walks to it. Each section also has its own page (the link icon on its heading). The Game of Life closes the page.
+  Text lives in _data/ and _includes/landing/intro.html; switches live in _config.yml.
 {%- endcomment -%}
 
   <section class="landing">
-    <div>
+    <div class="left">
       {% include landing/who.html %}
-      <div class="prose intro-prose">
-        {% capture intro %}{% include landing/intro.md %}{% endcapture %}{{ intro | markdownify }}
-      </div>
+      {% include landing/intro.html %}
     </div>
     <div>
       {% if site.landing.hands %}{% include landing/hands.html %}{% endif %}
@@ -22,15 +22,15 @@ image: /images/share/home.png   # preview image when the site is shared on Linke
       {% include landing/whimsy.html %}
     </div>
   </section>
-  {% include landing/themes.html %}
   {% include landing/map.html %}
 
-  <div class="panels" id="panels">
-    {% for sec in site.data.sections %}
-    <section class="panel{% if forloop.first %} on{% endif %}" id="{{ sec.id }}" role="tabpanel" aria-labelledby="tab-{{ sec.id }}">
+  {%- comment -%} one panel per tile, all closed until a tile is clicked (assets/js/site.js) {%- endcomment %}
+  <div class="panels" id="panels" hidden>
+    {%- for sec in site.data.sections %}
+    <section class="panel" id="{{ sec.id }}" aria-labelledby="tile-{{ sec.id }}">
       {% include panels/{{ sec.id }}.html %}
     </section>
-    {% endfor %}
+    {%- endfor %}
   </div>
 
   {% if site.landing.life %}{% include landing/life.html %}{% endif %}

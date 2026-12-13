@@ -3,8 +3,12 @@
   <div class="portrait"><img src="{{ P.portrait | relative_url }}" alt="{{ P.portrait_alt }}" width="600" height="480"></div>
   <div>
     <h1 class="name">{{ P.name }}</h1>
+    {%- if P.oneliner %}
     <p class="oneliner{% if P.oneliner_short %} has-short{% endif %}"><span class="ol-full">{{ P.oneliner }}</span>{% if P.oneliner_short %}<span class="ol-short">{{ P.oneliner_short }}</span>{% endif %}</p>
+    {%- endif %}
+    {%- if P.say %}
     <p class="say">{{ P.say | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+    {%- endif %}
     {%- if P.quote %}
     <p class="quote">"{{ P.quote }}" <cite>{{ P.quote_by }}</cite></p>
     {%- endif %}

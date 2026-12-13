@@ -1,32 +1,50 @@
-/* Site behaviour: map tabs, the flickering graph, figures, the random fact, the news window,
+/* Site behaviour: the map and its flickering graph, figures, the random fact, the news window,
    and the first-screen fit. Settings come from data-* attributes on <html> (see _config.yml). */
 var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var NS = 'http://www.w3.org/2000/svg';
 function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
 function seeded(s) { return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
 
-/* ---------- tabs: one panel at a time, chosen from the map ---------- */
-var tiles = Array.prototype.slice.call(document.querySelectorAll('.tile'));
+/* ---------- the map: a tile opens its section below, and the learner walks there ----------
+   Nothing is open at first. A click opens the panel at once and sends the learner along the edges that are on
+   (see the graph below); clicking the open tile again closes it. Ctrl/Cmd-click or a middle click follows the tile's
+   link to the section's own page. Links to #<section> or to anything inside a panel (#t-marl) open that panel. */
+var tiles = Array.prototype.slice.call(document.querySelectorAll('.map .tile'));
 var panels = document.getElementById('panels');
 function show(id, scroll) {
-  tiles.forEach(function (t) { t.setAttribute('aria-selected', t.getAttribute('aria-controls') === id ? 'true' : 'false'); });
-  document.querySelectorAll('.panel').forEach(function (p) { p.classList.toggle('on', p.id === id); });
-  if (window.moveWalker) moveWalker(tiles.findIndex(function (t) { return t.getAttribute('aria-controls') === id; }));
-  if (scroll) document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  var any = false;
+  tiles.forEach(function (t) { var on = t.dataset.id === id; t.setAttribute('aria-expanded', String(on)); t.classList.toggle('open', on); });
+  document.querySelectorAll('.panel').forEach(function (p) { var on = p.id === id; p.classList.toggle('on', on); if (on) any = true; });
+  if (panels) panels.hidden = !any;
+  var i = tiles.findIndex(function (t) { return t.dataset.id === id; });
+  if (i >= 0 && window.moveWalker) moveWalker(i);
+  if (any && scroll) document.querySelector('.map').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
 }
-tiles.forEach(function (t) { t.addEventListener('click', function () { var id = t.getAttribute('aria-controls'); history.replaceState(null, '', '#' + id); show(id, false); }); });
-function route(hash, scroll) {
-  var id = hash.replace('#', ''); if (!id) return;
-  var target = document.getElementById(id); if (!target) return;
-  var panel = target.closest('.panel'); if (!panel) return;
-  show(panel.id, false);
-  if (scroll) setTimeout(function () { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30);
-}
-document.querySelectorAll('a[href^="#"]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); route(a.getAttribute('href'), true); }); });
-if (location.hash) route(location.hash, true);
-document.getElementById('show-all').addEventListener('click', function () {
-  var all = panels.classList.toggle('all'); this.textContent = all ? 'Show one at a time' : 'Show all sections';
+function closeAll() { show(null, false); history.replaceState(null, '', location.pathname + location.search); }
+tiles.forEach(function (t) {
+  t.addEventListener('click', function (e) {
+    if (!panels || e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return; /* new tab: the section's page */
+    e.preventDefault();
+    if (t.classList.contains('open')) { closeAll(); return; }
+    history.replaceState(null, '', '#' + t.dataset.id);
+    show(t.dataset.id, true);
+  });
 });
+function route(hash, scroll) {
+  var id = decodeURIComponent(hash.replace('#', '')); if (!id || !panels) return false;
+  var target = document.getElementById(id); if (!target) return false;
+  var panel = target.closest('.panel'); if (!panel) return false;
+  show(panel.id, false);
+  if (scroll) setTimeout(function () { target.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); }, 30);
+  return true;
+}
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!a || a.closest('.map')) return;
+  if (route(a.getAttribute('href'), true)) { e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); }
+});
+if (location.hash) route(location.hash, true);
+window.addEventListener('hashchange', function () { route(location.hash, true); });
 
 /* ---------- the map graph: a node above each tile, edges flicker ----------
    The learner obeys the model: it only moves along an edge that is on
@@ -34,6 +52,7 @@ document.getElementById('show-all').addEventListener('click', function () {
    the current graph, one hop at a time, and waits if no path exists. */
 (function () {
   var svg = document.getElementById('map-graph'), lines = [], E = [], on = [], pos = [], walker, cur = 0, goal = 0, waitEl = null, busy = false;
+  if (!svg || !tiles.length) return; /* only the home page has the map */
   var sub = ['\u2081','\u2082','\u2083','\u2084','\u2085','\u2086','\u2087','\u2088'];
   function build() {
     while (svg.firstChild) svg.removeChild(svg.firstChild);
@@ -160,10 +179,11 @@ if (!still) {
 })();
 
 /* ---------- first screen: spread the extra room so the rule under the map sits at the bottom ----------
-   With a short window nothing is added. Two passes, because the room is shared out unevenly. */
+   With a short window nothing is added. Two passes, because the room is shared out unevenly. Home page only. */
 (function () {
   var root = document.documentElement, MAX = 24, MIN = -3; /* a short window gives back a few pixels so the tiles still show */
-  function ruleY() { return document.querySelector('.panels').getBoundingClientRect().top + window.scrollY; }
+  var rule = document.querySelector('.map-rule'); if (!rule) return;
+  function ruleY() { return rule.getBoundingClientRect().top + window.scrollY; }
   function report() { var w = document.getElementById('winsize'); if (w) w.textContent = 'Your window: ' + window.innerWidth + ' x ' + window.innerHeight + '. Line under the map at ' + Math.round(ruleY()) + 'px.'; }
   function fit() {
     root.style.setProperty('--air', '0px');

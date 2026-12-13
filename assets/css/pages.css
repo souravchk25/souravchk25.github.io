@@ -3,6 +3,11 @@
 .pp-top .pp-name { font-family: var(--serif); font-weight: 700; font-size: 1.05rem; color: var(--ink); text-decoration: none; }
 .pp-top .pp-crumb { flex: 1; color: var(--muted); }
 .pp-top .pp-crumb span { margin: 0 0.4rem; }
+/* section pages: every section in a row, this one underlined in its colour */
+.sec-bar { display: flex; flex-wrap: wrap; gap: 0.1rem 1.05rem; align-items: center; }
+.sec-bar a { color: var(--muted); font-weight: 700; text-decoration: none; padding: 0.2rem 0 0.25rem; border-bottom: 2px solid transparent; }
+.sec-bar a:hover { color: var(--ink); }
+.sec-bar a.on { color: var(--ink); border-bottom-color: var(--c); }
 .pp-top .tsw { margin-top: 0; align-self: center; }
 
 .pp { max-width: 820px; margin: 0 auto; }

@@ -3,12 +3,26 @@
 # Set landing.job_note: false in _config.yml to hide it.
 
 name: Sourav Chakraborty
-# say: *italics* mark the pronunciations (green, then magenta).
+# say: the line under the name; *italics* mark the pronunciations (green, then magenta).
 say: Pronounced *Saw-rv*, or *Show-oo-rob* in Bengali
-# oneliner: the orange line under the name. oneliner_short replaces it on phones, where the full line does not fit.
-oneliner: AI Researcher · Bandits · RL · LLMs
-oneliner_short: Bandits · RL · LLMs
+# oneliner: optional orange line under the name; oneliner_short replaces it on phones. Both are off for now.
 # quote: optional small italic line in the card (add quote: and quote_by: to show one).
 portrait: images/portrait-ouray-head.jpg
 portrait_alt: Sourav Chakraborty, smiling, in front of a mountain valley in Ouray, Colorado
 job_note: I will graduate in Spring 2027 and am open to **research scientist**, **applied scientist**, and **research engineer** roles in ML and RL research, LLM post-training, and personalization.
+
+# affiliations: the "Where I have worked" list on the home page, top to bottom (no dates on purpose).
+# logo: an image in /images/, shown in its own colours; or leave it out and give mark: for a lettered tile.
+affiliations:
+  - name: Caltech
+    role: Visiting researcher
+    logo: caltech-logo.png
+  - name: University of Colorado Boulder
+    role: Ph.D. and M.S., Computer Science
+    logo: cu-seal-gold.png
+  - name: Flipkart
+    role: Software engineer, search systems
+    logo: flipkart_logo.jpeg
+  - name: BIT Mesra
+    role: Bachelor of Engineering
+    logo: bit-mesra-logo.png

@@ -50,6 +50,16 @@ p { margin: 0 0 0.6em; }
 .quote cite { font-style: normal; font-family: var(--sans); font-size: 0.74rem; white-space: nowrap; }
 .quote cite::before { content: "\2013\00a0"; }
 .links { list-style: none; padding: 0; margin: 0; font-family: var(--sans); font-size: 0.8rem; font-weight: 700; display: flex; flex-wrap: wrap; column-gap: 0.8rem; }
+/* the links as one even block: three columns, two rows, beside the photo */
+.who .links { display: grid; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: max-content; justify-content: start; gap: 0.12rem 1.5rem; margin-top: 0.45rem; line-height: 1.3; } /* fills column by column, so five or six links stay a tight block */
+@media (max-width: 560px) { .who .links { grid-template-rows: repeat(3, auto); gap: 0.28rem 1.1rem; } }
+/* wide screens: the text column is exactly as tall as the photo; the name's top meets the photo's top and the links' bottom meets its bottom */
+@media (min-width: 561px) {
+  .who { align-items: stretch; }
+  .who > div:last-child { display: flex; flex-direction: column; }
+  .who .name { margin-top: -0.14em; }
+  .who .links { margin-top: auto; margin-bottom: -0.2em; }
+}
 .lead { font-size: 1.1rem; line-height: 1.4; margin: 0 0 0.5rem; }
 .landing .prose p { font-size: 0.95rem; line-height: 1.45; }
 .glance { margin: 0.95rem 0 0; }
@@ -63,6 +73,33 @@ html[data-themehead="none"] .glance { margin-top: 1.35rem; }
 .glance-head { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--sans); font-size: 0.86rem; font-weight: 700; color: var(--muted); margin: 0 0 0.35rem; }
 .glance-head .hint { font-size: 0.72rem; font-weight: 400; }
 html[data-themehead="label"] .glance-head .hint, html[data-themehead="none"] .glance-head { display: none; }
+/* the left column (_includes/landing/intro.html): a short lead, two lists side by side, two folds */
+.landing .lead p { margin-bottom: 0.55rem; }
+.two-up { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem; margin-top: 0.95rem; }
+.two-up .glance-head { display: flex; }
+.rlist { border-top: 1px solid var(--rule); }
+.rlist a { --c: var(--t1); --soft: var(--t1-soft); display: grid; grid-template-columns: 1.9rem 1fr; gap: 0.55rem; align-items: center; min-height: 2.35rem; padding: 0.3rem 0.2rem; border-bottom: 1px solid var(--rule); color: var(--ink); }
+.rlist a.th2 { --c: var(--t2); --soft: var(--t2-soft); } .rlist a.th3 { --c: var(--t3); --soft: var(--t3-soft); }
+.rlist a.th4 { --c: var(--t4); --soft: var(--t4-soft); } .rlist a.th5 { --c: var(--t5); --soft: var(--t5-soft); }
+.rlist a:hover { text-decoration: none; background: color-mix(in srgb, var(--soft) 60%, transparent); }
+.rlist a:hover b { text-decoration: underline; text-underline-offset: 0.16em; }
+.rlist svg { width: 1.9rem; height: 1.35rem; }
+.rlist b { font-family: var(--sans); font-size: 0.83rem; line-height: 1.25; color: var(--c); }
+.aff { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.aff li { display: grid; grid-template-columns: 2rem 1fr; gap: 0.6rem; align-items: center; padding: 0.38rem 0.1rem; border-bottom: 1px solid var(--rule); }
+.aff img, .aff .mk { width: 2rem; height: 2rem; border-radius: 5px; object-fit: contain; }
+.aff .mk { background: #fff; border: 1px solid var(--rule); }
+.aff .mk { display: grid; place-items: center; font-family: var(--serif); font-weight: 700; color: var(--muted); }
+.aff b { display: block; font-family: var(--sans); font-size: 0.8rem; line-height: 1.25; color: var(--ink); }
+.aff i { display: block; font-size: 0.86rem; line-height: 1.25; color: var(--muted); }
+.folds { margin-top: 0.75rem; border-top: 1px solid var(--rule); }
+.folds details { border-bottom: 1px solid var(--rule); }
+.folds summary { cursor: pointer; list-style: none; font-family: var(--sans); font-size: 0.84rem; font-weight: 700; color: var(--ink); padding: 0.42rem 0; display: flex; justify-content: space-between; }
+.folds summary::-webkit-details-marker { display: none; }
+.folds summary::after { content: "+"; color: var(--muted); font-weight: 400; }
+.folds details[open] summary::after { content: "\2212"; }
+.folds summary:hover { color: var(--link); }
+.folds details .prose p { margin: 0 0 0.6rem; }
 .chip svg { width: 1.9rem; height: 1.4rem; }
 .chip b { color: var(--c); display: block; font-weight: 700; }
 .chip span { font-family: var(--sans); font-size: 0.72rem; color: var(--muted); }
@@ -117,8 +154,9 @@ html[data-walk="jump"] .map-graph .walker { transition: transform 0.6s cubic-bez
 .tile svg { width: 100%; height: 26px; }
 .tile .tt { font-size: 0.98rem; font-weight: 700; line-height: 1.2; }
 .tile .tp { font-family: var(--sans); font-size: 0.72rem; color: var(--muted); line-height: 1.3; }
-.tile:hover { background: var(--soft); }
-.tile[aria-selected="true"] { background: var(--soft); border-color: var(--c); box-shadow: inset 0 -3px 0 var(--c); }
+.tile:hover { background: var(--soft); text-decoration: none; }
+a.tile:hover .tt { text-decoration: none; }
+.tile[aria-selected="true"], .tile.open { background: var(--soft); border-color: var(--c); box-shadow: inset 0 -3px 0 var(--c); }
 .tile.c1 { --c: var(--t1); --soft: var(--t1-soft); } .tile.c2 { --c: var(--t2); --soft: var(--t2-soft); }
 .tile.c3 { --c: var(--t3); --soft: var(--t3-soft); } .tile.c4 { --c: var(--t4); --soft: var(--t4-soft); }
 .tile.c5 { --c: var(--t5); --soft: var(--t5-soft); } .tile.c6 { --c: var(--award); --soft: var(--t2-soft); }
@@ -133,7 +171,9 @@ html[data-capstyle="italic"] .map-cap span { font-style: italic; }
    Panels: one section at a time, below the map
    ================================================================= */
 .panels { margin-top: calc(1rem + 0.5 * var(--air)); padding-top: 1.2rem; border-top: 1px solid var(--rule); padding-bottom: 2rem; }
+.map-rule { margin-top: calc(1rem + 0.5 * var(--air)); border-top: 1px solid var(--rule); }  /* the line under the map on the home page */
 .panel { display: none; }
+.map-rule ~ .panels { margin-top: 0; border-top: 0; padding-top: 1.4rem; } /* the line under the map already separates them */
 .panel.on, .panels.all .panel { display: block; }
 .panels.all .panel { margin-bottom: 2.4rem; }
 .panel h2 { font-size: 1.55rem; font-weight: 700; margin: 0 0 0.35rem; line-height: 1.2; }
@@ -283,6 +323,8 @@ html[data-whimsy="comic"] .wh-comic, html[data-whimsy="fact"] .wh-fact, html[dat
 /* two columns: the fact and comic sit at the bottom of the right column, so the comic ends level with the intro text */
 @media (min-width: 961px) {
   .landing > div:last-child { display: flex; flex-direction: column; }
+  .landing > .left { display: flex; flex-direction: column; }
+  .landing > .left > .folds { margin-top: auto; }
   .landing > div:last-child > .wh-fact, html[data-whimsy="comic"] .landing > div:last-child > .wh-comic { margin-top: auto; }
   .landing > div:last-child > .wh-comic { margin-bottom: 0; }
   .intro-prose > p:last-child { margin-bottom: 0; }
@@ -337,6 +379,7 @@ html[data-chips="off"] .glance { display: none; }
   .cards { grid-template-columns: 1fr 1fr; }
   .two { grid-template-columns: 1fr; gap: 1.2rem; }
 }
+@media (max-width: 560px) { .two-up { grid-template-columns: 1fr; gap: 0.9rem; } }
 @media (max-width: 560px) {
   .wrap { padding: 0 1rem; }
   .who { grid-template-columns: 96px 1fr; column-gap: 1rem; }

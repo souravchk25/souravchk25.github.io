@@ -2,7 +2,7 @@
 # (it does not reload _config.yml on its own). GitHub Pages rebuilds on every push.
 
 title: Sourav Chakraborty
-tagline: Ph.D. candidate at CU Boulder      # the browser-tab and search-result title is "title | tagline"
+tagline: Ph.D. candidate at the University of Colorado Boulder      # the browser-tab and search-result title is "title | tagline"
 description: >-
   Sourav Chakraborty is a Ph.D. candidate in Computer Science at the University of Colorado Boulder,
   working on multi-armed bandits, multi-agent reinforcement learning, and large language models.

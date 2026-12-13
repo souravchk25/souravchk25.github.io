@@ -16,6 +16,6 @@
     {% if p.venue %}<p class="venue"><i>{{ p.venue }}</i></p>{% endif %}
     {% if p.short %}<p class="pshort">{{ p.short }}</p>{% endif %}
     {% if p.tldr %}<p class="tldr j">{{ p.tldr }}</p>{% endif %}
-    <p class="res-links">{% for l in p.links %}<a href="{% if l.url contains '://' %}{{ l.url }}{% else %}{{ l.url | prepend: '/' | replace: '//', '/' | relative_url }}{% endif %}">{{ l.label }}</a>{% endfor %}{% if p.note %}<span class="na">{{ p.note }}</span>{% endif %}{% if p.tldr %}<button type="button" class="psum" aria-expanded="false">Summary</button>{% endif %}<a class="ptag" href="{% if tpage %}{{ tpage.url | relative_url }}{% else %}{{ '/#t-' | append: p.theme | relative_url }}{% endif %}" title="Read the thread: {{ t.title }}"><span class="dot"></span>{{ t.tag | default: t.short }}</a></p>
+    <p class="res-links">{% for l in p.links %}<a href="{% if l.url contains '://' %}{{ l.url }}{% else %}{{ l.url | prepend: '/' | replace: '//', '/' | relative_url }}{% endif %}">{{ l.label }}</a>{% endfor %}{% if p.note %}<span class="na">{{ p.note }}</span>{% endif %}{% if p.tldr %}<button type="button" class="psum" aria-expanded="false">Summary</button>{% endif %}<a class="ptag" href="{% if tpage %}{{ tpage.url | relative_url }}{% else %}{{ '/research/#t-' | append: p.theme | relative_url }}{% endif %}" title="Read the thread: {{ t.title }}"><span class="dot"></span>{{ t.tag | default: t.short }}</a></p>
   </div>
 </article>

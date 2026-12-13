@@ -52,7 +52,7 @@ description: "All of Sourav Chakraborty's papers in one list, newest first, numb
   <p class="nv-home"><a href="{{ '/research/' | relative_url }}">Research, thread by thread</a><a href="{{ '/' | relative_url }}">Back to the home page</a></p>
 </main>
 {% include footer.html %}
-{%- capture threads -%}{ {%- for t in site.data.themes %}{% assign tp = site.pages | where: "thread", t.id | first %}"{{ t.id }}": { "title": {{ t.title | jsonify }}, "color": {{ t.color }}, "glyph": "{{ t.glyph }}", "url": "{% if tp %}{{ tp.url | relative_url }}{% else %}{{ '/#t-' | append: t.id | relative_url }}{% endif %}" }{% unless forloop.last %},{% endunless %}{% endfor -%} }{%- endcapture %}
+{%- capture threads -%}{ {%- for t in site.data.themes %}{% assign tp = site.pages | where: "thread", t.id | first %}"{{ t.id }}": { "title": {{ t.title | jsonify }}, "color": {{ t.color }}, "glyph": "{{ t.glyph }}", "url": "{% if tp %}{{ tp.url | relative_url }}{% else %}{{ '/research/#t-' | append: t.id | relative_url }}{% endif %}" }{% unless forloop.last %},{% endunless %}{% endfor -%} }{%- endcapture %}
 <script id="pubs-threads" type="application/json">{{ threads }}</script>
 <script defer src="{{ '/assets/js/paper-thumbs.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script defer src="{{ '/assets/js/pubs.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

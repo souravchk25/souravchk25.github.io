@@ -4,15 +4,19 @@ layout: default
 {%- comment -%}
   One page per home-page section (Research, Talks, Teaching, ...), at /<id>/, for links from LinkedIn and elsewhere.
   The page is a stub in sections/ (front matter: layout: section, section: <id>, permalink, description).
-  It shows the section exactly as the home page does (_includes/panels/<id>.html), with a way home.
-  Ways out: the name and the Home link (top right) go to the home page; at the end, the previous and next section
-  that has its own page, and "Back to the home page" (which opens this section on the home page).
+  It shows the section's content (_includes/panels/<id>.html). The home page's tiles link here.
+  Ways out: the bar of sections at the top (this one underlined), the name and the Home link (top right),
+  and at the end the previous and next section and "Back to the home page" (which opens this section on the home page).
   The share preview is images/share/section-<id>.png, set in _includes/page-meta.html.
 {%- endcomment -%}
 {%- assign sec = site.data.sections | where: "id", page.section | first -%}
 <header class="pp-top">
   <a class="pp-name" href="{{ '/' | relative_url }}">{{ site.data.profile.name }}</a>
-  <nav class="pp-crumb" aria-label="You are here"><a href="{{ '/#' | append: sec.id | relative_url }}">{{ sec.heading | default: sec.title | escape }}</a> on the home page</nav>
+  <nav class="pp-crumb sec-bar" aria-label="Sections of this site">
+    {%- for x in site.data.sections %}
+    <a href="{{ '/' | append: x.id | append: '/' | relative_url }}" style="--c: {{ x.color }}"{% if x.id == sec.id %} class="on" aria-current="page"{% endif %}>{{ x.title }}</a>
+    {%- endfor %}
+  </nav>
   <a class="pp-home" href="{{ '/' | relative_url }}"><i class="fa-solid fa-house" aria-hidden="true"></i>Home</a>
   {%- if site.landing.theme_switch %}{% include theme-switch.html %}{% endif %}
 </header>

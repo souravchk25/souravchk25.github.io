@@ -11,14 +11,14 @@ highlights:
     year: 2026
     style: gold
     icon: g-star
-    line: 'One of two papers recognized at the conference, for [Flickering Multi-Armed Bandits](#t-graphs), which was also selected for an oral talk.'
+    line: 'One of two papers recognized at the conference, for [Flickering Multi-Armed Bandits](/research/#t-graphs), which was also selected for an oral talk.'
   - name: Ralph J. Slutz Student Excellence Award
-    where: CU Boulder
+    where: University of Colorado Boulder
     year: 2026
     icon: g-medal
     line: 'For academic excellence, research, and innovation.'
   - name: Lloyd Botway Award
-    where: CU Boulder
+    where: University of Colorado Boulder
     year: 2022
     icon: g-medal
     line: 'The highest honor for a graduating master''s student, recognizing academics, teaching, research, and service.'

@@ -6,7 +6,7 @@
   </nav>
   <div>
     <h2>Research{% include section-link.html id="research" %}</h2>
-    <p class="panel-intro j">Five threads, one question: what can be learned from feedback that is partial, local, biased, or late? Each thread starts with the idea and ends with its papers; for the papers alone, in one list, see <a href="{{ '/publications/' | relative_url }}">Publications</a>. Papers marked <span class="badge b-rev">under review</span> are preprints.</p>
+    <p class="panel-intro j">I study how a learner should act when it learns from the outcomes of its own decisions, and prove what algorithms can guarantee, mostly in multi-armed bandits and multi-agent reinforcement learning, and more recently in large language models. Each line of work below opens with the question it asks, explains the idea with an interactive figure, and ends with its papers. For every paper in one list, newest first, see <a href="{{ '/publications/' | relative_url }}">Publications</a>; papers marked <span class="badge b-rev">under review</span> are preprints.</p>
     {% for t in site.data.themes %}
     <article class="theme th{{ t.color }}" id="t-{{ t.id }}">
       {%- assign tpage = site.pages | where: "thread", t.id | first %}

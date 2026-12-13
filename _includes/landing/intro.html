@@ -1,0 +1,40 @@
+{%- comment -%}
+  The home page's left column under the name card: a short introduction; one research paragraph that gives the field and
+  theme and points to the Research panel and the Publications page; two short lists side by side (the research
+  threads, and where I have worked); and two folds: the path before the Ph.D., and life beyond research. The research list comes from _data/themes.yml, the workplaces from _data/profile.yml
+  (affiliations). Edit the words here.
+{%- endcomment -%}
+<div class="prose intro-prose lead">
+  <p>I am a <a href="https://www.colorado.edu/cs/">Computer Science</a> Ph.D. candidate at the <a href="https://www.colorado.edu/">University of Colorado Boulder</a>, advised by Prof. <a href="https://spot.colorado.edu/~lich1539/">Lijun Chen</a>. In 2026 I was a visiting student researcher at <a href="https://www.cms.caltech.edu/">Caltech</a>, working with Profs. <a href="http://netlab.caltech.edu/">Steven Low</a> and <a href="https://adamwierman.com/">Adam Wierman</a>.</p>
+</div>
+<div class="prose intro-prose">
+  <p>I work in <strong>theoretical machine learning</strong>, on sequential decision-making under uncertainty. The cards below sketch each line of work; the <a href="#research">Research</a> page has the details and <a href="{{ '/publications/' | relative_url }}">Publications</a> has the papers.</p>
+</div>
+<div class="two-up">
+  <section aria-labelledby="h-research">
+    <h2 class="glance-head" id="h-research">Research</h2>
+    <div class="rlist">
+      {%- for t in site.data.themes %}
+      <a class="th{{ t.color }}" href="#t-{{ t.id }}"><svg style="color:var(--t{{ t.color }})" aria-hidden="true"><use href="#{{ t.glyph }}"/></svg><b>{{ t.short }}</b></a>
+      {%- endfor %}
+    </div>
+  </section>
+  <section aria-labelledby="h-worked">
+    <h2 class="glance-head" id="h-worked">Where I have worked</h2>
+    <ul class="aff">
+      {%- for a in site.data.profile.affiliations %}
+      <li>{% if a.logo %}<img src="{{ '/images/' | append: a.logo | relative_url }}" alt="" loading="lazy">{% else %}<span class="mk" aria-hidden="true">{{ a.mark }}</span>{% endif %}<span><b>{{ a.name }}</b><i>{{ a.role }}</i></span></li>
+      {%- endfor %}
+    </ul>
+  </section>
+</div>
+<div class="folds">
+  <details name="intro-more">
+    <summary>Before the Ph.D.</summary>
+    <div class="prose intro-prose"><p>I did my Master's in Computer Science at the University of Colorado Boulder and received the <strong class="aw">Lloyd Botway Award</strong>, the department's <span class="awc">highest honor for a graduating master's student</span>. Earlier, I earned my bachelor's degree from the <a href="https://www.bitmesra.ac.in/">Birla Institute of Technology, Mesra</a> and worked as a software engineer at <a href="https://www.linkedin.com/company/flipkart/">Flipkart</a> in Bangalore, designing scalable search pipelines and data recovery platforms.</p></div>
+  </details>
+  <details name="intro-more">
+    <summary>Beyond research</summary>
+    <div class="prose intro-prose"><p>I am drawn to <a href="https://letterboxd.com/souravchk/">cinema</a>, <a href="https://www.goodreads.com/user/show/50985172-sourav-chakraborty">literature</a> and music, and cricket has been a constant since childhood. There is more of that side of me under <a href="{{ '/misc/' | relative_url }}">Miscellany</a>.</p></div>
+  </details>
+</div>

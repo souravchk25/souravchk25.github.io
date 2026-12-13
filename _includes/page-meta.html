@@ -31,6 +31,8 @@
   {%- capture img %}/images/share/thread-{{ t.id }}.png{% endcapture -%}
   {%- assign kind = 'website' -%}
 {%- endif -%}
+{%- assign img_file = site.static_files | where: "path", img | first -%}
+{%- unless img_file %}{% assign img = '/images/share/home.png' %}{% endunless -%}
 {%- if page.image %}{% assign img = page.image %}{% endif -%}
 {%- assign ogt = ogt | default: ttl -%}
 {%- assign desc = desc | strip_html | strip_newlines | strip | escape -%}

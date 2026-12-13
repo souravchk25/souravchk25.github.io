@@ -71,23 +71,23 @@ Harmless noise you can ignore: "To use retry middleware with Faraday v2.0+, inst
 |---|---|
 | Name, pronunciation, one-liner, photo, the job note | `_data/profile.yml` |
 | CV, Scholar, LinkedIn, Email links | `_data/links.yml` |
-| The intro paragraphs | `_includes/landing/intro.md` (Markdown) |
+| The intro, the two short lists and the two folds | `_includes/landing/intro.html` (workplaces in `_data/profile.yml`, under `affiliations`) |
 | News | `_data/news.yml` (newest first) |
 | Random facts | `_data/facts.yml` |
 | The landing comic | `_includes/comics/` and `landing.comic` in `_config.yml` |
 | Research themes: names, order, colours | `_data/themes.yml` |
 | A theme's text, figure, physics note | `_includes/themes/<id>.html` |
 | Papers | `_data/papers.yml`, thumbnails in `_includes/thumbs/<id>.html` |
-| Map tiles | `_data/sections.yml` |
+| Map tiles (each opens its own page, a stub in `sections/`) | `_data/sections.yml` |
 | Talks (slides, videos, venues) | `_data/talks.yml`, files in `files/talks/` |
 | Experience and skills | `_data/experience.yml` |
 | Teaching: numbers, roles, lectures | `_data/teaching.yml`, lecture drawings in `_includes/lectures/` |
 | Awards: headline cards, groups, service | `_data/awards.yml` (keep the count in `intro` in step) |
 | Miscellany: hobbies, Instagram posts | `_data/misc.yml` |
-| Writing, Projects | `_includes/panels/<id>.html` |
+| A section page's content (Writing, Projects, ...) | `_includes/panels/<id>.html` |
 | Footer | `_includes/footer.html` |
 | Colours, fonts, spacing | `assets/css/site.css` (colours are at the top) |
-| Map, tabs, figures, facts behaviour | `assets/js/site.js` |
+| Map, figures, facts behaviour | `assets/js/site.js` |
 | Switch landing blocks on or off | `landing:` in `_config.yml` |
 
 ## Common edits
