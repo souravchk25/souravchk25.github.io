@@ -60,6 +60,8 @@
     url: files/cdc-graph.pdf
   - label: Slides
     url: /files/talks/local-walks-cdc-2026.pdf
+  - label: Video
+    url: 'https://o365coloradoedu-my.sharepoint.com/:v:/r/personal/soch7759_colorado_edu/_layouts/15/stream.aspx?id=%2Fpersonal%2Fsoch7759_colorado_edu%2FDocuments%2Fresearch-oriented%2FCDC26-mock-talk-recording.mov&share=cQpqK7yN1M-1Q7iJ83c3PrIkEgUDnpJg9pzvObGi86sqkL4u9g'
 - id: dynamic-graphs-workshop
   n: 3
   year: 2025

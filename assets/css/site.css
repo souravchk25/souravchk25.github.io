@@ -12,7 +12,7 @@
   --t1: #d97000; --t1-soft: #fcebd3;  --t2: #a0124b; --t2-soft: #f8dde6;
   --t3: #2e7d1f; --t3-soft: #e2f0da;  --t4: #5b2bc4; --t4-soft: #e9e1fa;
   --t5: #0b7285; --t5-soft: #d8eef2;  --t6: #8a5a2b; --t6-soft: #f2e6d8;
-  --award: #a0124b; --gold-bg: #ffe39a; --gold-ink: #6e3d00;
+  --award: #0a7a50; --award-soft: #dcefe5; --gold-bg: #ffe39a; --gold-ink: #6e3d00;
 }
 :root {
   --air: 0px; /* extra room, grows with window height so the first screen ends at the rule */
@@ -115,7 +115,7 @@ html[data-themehead="label"] .glance-head .hint, html[data-themehead="none"] .gl
 .news li { display: grid; grid-template-columns: 4.1rem 1fr; gap: 0.6rem; padding: 0.16rem 0; font-size: 0.93rem; line-height: 1.38; }
 .news time { font-family: var(--sans); font-size: 0.76rem; color: var(--muted); padding-top: 0.12rem; font-variant-numeric: tabular-nums; }
 .news .kind { display: inline-block; width: 1.05em; margin-right: 0.3rem; font-size: 0.8em; text-align: center; vertical-align: 0.02em; }
-.k-teach { color: var(--t6); } .k-paper { color: var(--link); } .k-award { color: var(--award); } .k-bp { color: var(--gold-ink); } .k-life { color: var(--t3); } .k-talk { color: var(--t4); } .k-degree { color: var(--t5); } .k-job { color: var(--t1); } .k-service { color: var(--t4); }
+.k-teach { color: var(--t6); } .k-paper { color: var(--link); } .k-award { color: var(--award); } .k-bp { color: var(--gold-ink); } .k-life { color: var(--t2); } .k-talk { color: var(--t4); } .k-degree { color: var(--t2); } .k-job { color: var(--t1); } .k-service { color: var(--t4); }
 /* all news in one window of fixed height: newest on top, older ones a scroll away */
 .news-win { position: relative; }
 .news-scroll { height: calc(13.9rem + var(--air)); overflow-y: auto; overscroll-behavior: contain; padding-right: 0.45rem; scrollbar-width: thin; scrollbar-color: var(--edge) transparent; }
@@ -159,7 +159,7 @@ a.tile:hover .tt { text-decoration: none; }
 .tile[aria-selected="true"], .tile.open { background: var(--soft); border-color: var(--c); box-shadow: inset 0 -3px 0 var(--c); }
 .tile.c1 { --c: var(--t1); --soft: var(--t1-soft); } .tile.c2 { --c: var(--t2); --soft: var(--t2-soft); }
 .tile.c3 { --c: var(--t3); --soft: var(--t3-soft); } .tile.c4 { --c: var(--t4); --soft: var(--t4-soft); }
-.tile.c5 { --c: var(--t5); --soft: var(--t5-soft); } .tile.c6 { --c: var(--award); --soft: var(--t2-soft); }
+.tile.c5 { --c: var(--t5); --soft: var(--t5-soft); } .tile.c6 { --c: var(--award); --soft: var(--award-soft); }
 .tile.c7 { --c: var(--link); --soft: #e3e9fb; } .tile.c8 { --c: var(--muted); --soft: var(--tint); } .tile.c9 { --c: var(--t6); --soft: var(--t6-soft); }
 .map-cap { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-family: var(--sans); font-size: 0.7rem; color: var(--muted); margin-top: calc(0.5rem + 0.3 * var(--air)); }
 html[data-capstyle="italic"] .map-cap span { font-style: italic; }
@@ -307,7 +307,8 @@ button.shot:hover .play { transform: scale(1.12); }
 /* ---------- colour richness ---------- */
 .aw { color: var(--award); font-weight: 700; }
 .tro { width: 0.95rem; height: 0.95rem; color: var(--award); }
-.news .ptitle { color: var(--c, var(--link)); font-weight: 700; }
+/* paper titles in the news: one link colour for every paper, whatever its thread (the thread colour stays on the Research page) */
+.news .ptitle { color: var(--link); font-weight: 700; }
 
 /* ---------- alignment ---------- */
 
@@ -394,14 +395,14 @@ html[data-chips="off"] .glance { display: none; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
 /* ---------- emphasis in Markdown text ---------- */
-/* **bold** in the intro and the news is an honor, shown in the award colour; in the job note it marks a role */
+/* **bold** in the intro and the news is an honor, shown in the award colour (an emerald; paper titles in the news are all link blue, so the two never meet); in the job note it marks a role */
 .news strong { color: var(--award); font-weight: 700; }
 .news strong.plain { color: var(--ink); font-size: inherit; } /* .plain is also the list class, which sets a size */
 .news .tada { font-size: 0.9em; line-height: 1; }
 .intro-prose strong { color: var(--ink); font-weight: 700; }
 .intro-prose a { font-weight: 700; }
-.intro-prose strong.aw { color: var(--award); }  /* award names: crimson, unlike the black keyword bold */
-.intro-prose .awc { color: var(--award); }        /* what the award means: crimson, not bold */
+.intro-prose strong.aw { color: var(--award); }  /* award names: the award colour, unlike the black keyword bold */
+.intro-prose .awc { color: var(--award); }        /* what the award means: the award colour, not bold */
 .intro-prose a.jump { font-family: var(--sans); font-weight: 400; font-size: 0.78em; color: var(--muted); margin-left: 0.15em; padding: 0 0.1em; }  /* small arrow after a topic: jumps to its section */
 .intro-prose a.jump:hover { color: var(--link); text-decoration: none; }
 .market strong { color: var(--ink); font-weight: 700; }
@@ -536,7 +537,7 @@ div.lec-art { cursor: default; }
 .aw-hi { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 0.9rem; margin: 0.3rem 0 1.2rem; }
 .aw-card { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0.75rem; align-items: start; background: var(--card); border: 1px solid var(--rule); border-top: 3px solid var(--award); border-radius: 8px; padding: 0.8rem 0.9rem 0.75rem; }
 .aw-card.gold { background: linear-gradient(160deg, color-mix(in srgb, var(--gold-bg) 40%, var(--card)) 0%, var(--card) 75%); border-color: color-mix(in srgb, var(--gold-bg) 75%, var(--gold-ink)); border-top-color: color-mix(in srgb, var(--gold-ink) 40%, var(--gold-bg)); }  /* gold from the two gold variables only, so it is the same in every theme */
-.aw-icon { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--t2-soft); }
+.aw-icon { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--award-soft); }
 .aw-icon svg { width: 32px; height: 22px; color: var(--award); }
 .aw-card.gold .aw-icon { background: var(--gold-bg); }
 .aw-card.gold .aw-icon svg { color: color-mix(in srgb, var(--gold-ink) 75%, var(--gold-bg)); }
@@ -551,7 +552,7 @@ div.lec-art { cursor: default; }
 .aw-gh { display: flex; align-items: center; gap: 0.4rem; font-family: var(--sans); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.5rem; }
 .aw-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
 .aw-tile { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 0.6rem; align-items: start; background: var(--card); border: 1px solid var(--rule); border-left: 3px solid var(--award); border-radius: 6px; padding: 0.5rem 0.65rem 0.5rem 0.55rem; }
-.aw-ti { width: 30px; height: 30px; border-radius: 50%; background: var(--t2-soft); display: grid; place-items: center; margin-top: 0.05rem; }
+.aw-ti { width: 30px; height: 30px; border-radius: 50%; background: var(--award-soft); display: grid; place-items: center; margin-top: 0.05rem; }
 .aw-ti svg { width: 22px; height: 15px; color: var(--award); }
 .aw-name { margin: 0; font-size: 0.94rem; line-height: 1.3; }
 .aw-x { display: inline-block; font-family: var(--sans); font-size: 0.68rem; font-weight: 700; color: #fff; background: var(--award); border-radius: 999px; padding: 0.02rem 0.42rem; margin-left: 0.4rem; vertical-align: 0.12em; }

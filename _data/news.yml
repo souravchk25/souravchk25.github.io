@@ -6,7 +6,8 @@
 #   theme: optional; links [[Paper title]] in text to that research theme, in its colour.
 #          To link papers from different themes in one item, write [[<theme id>:Paper title]]
 #          (theme ids are in _data/themes.yml) and leave theme: out.
-#   text:  Markdown. **bold** is shown in the award colour; **bold**{: .plain} is plain black bold
+#   text:  Markdown. **bold** is shown in the award colour; **bold**{: .plain} is plain black bold, used for conference
+#          names, places and roles
 #          (put the text in single quotes when it uses {: }).
 #          [text](url) is a normal link.
 #   celebrate: true adds a 🎉 at the end. Keep it for the few biggest items.
@@ -14,53 +15,83 @@
 - date: Dec 2026
   kind: paper
   celebrate: true
-  text: 'Two papers accepted at AAAI 2027: [[cont:Decentralized Lipschitz Bandits with Proximity Collisions]] and [[quantum:Non-Stationary Quantum Bandits under a Variation Budget]].'
+  text: 'Two papers accepted at **AAAI 2027**{: .plain}: [[cont:Decentralized Lipschitz Bandits with Proximity Collisions]] and [[quantum:Non-Stationary Quantum Bandits under a Variation Budget]].'
 - date: Nov 2026
   kind: award
-  text: Received the **Ralph J. Slutz Student Excellence Award**.
+  text: Received the department's **Ralph J. Slutz Student Excellence Award**, its sole recipient this year.
 - date: Oct 2026
   kind: award
-  text: Received a **travel award** to present at IEEE CDC 2026 in Honolulu.
+  text: 'Received a **Conference Travel Award** (1 of 5) to present at **IEEE CDC 2026**{: .plain} in Honolulu.'
 - date: Jul 2026
   kind: paper
   theme: graphs
-  text: '[[Learning from Local Walks on Dynamic Graphs]] accepted at IEEE CDC 2026.'
+  text: '[[Learning from Local Walks on Dynamic Graphs]] accepted at **IEEE CDC 2026**{: .plain}.'
 - date: Jun 2026
   kind: bp
   celebrate: true
   theme: graphs
-  text: '[[Flickering Multi-Armed Bandits]] won the **Best Paper Runner-Up** award (1 of 2) at L4DC 2026, with an oral talk.'
+  text: '[[Flickering Multi-Armed Bandits]] won the **Best Paper Runner-Up** award (1 of 2) at **L4DC 2026**{: .plain}, with an oral talk.'
 - date: May 2026
   kind: job
   text: 'Joined **Caltech**{: .plain} CMS as a visiting student researcher, and gave talks on both L4DC papers to RSRG and FALCON.'
+- date: Apr 2026
+  kind: award
+  text: 'Received the department''s **Outstanding Research Paper Award** (1 of 5) for a paper at **L4DC 2026**{: .plain}.'
+- date: Apr 2026
+  kind: award
+  text: Received a **Summer Research Fellowship** for full-time research.
 - date: Feb 2026
   kind: life
   text: 'Defended my **Ph.D. thesis proposal**{: .plain}.'
 - date: Jan 2026
-  kind: paper
-  theme: cont
-  text: '[[Multi-Agent Lipschitz Bandits]] accepted at AISTATS 2026.'
+  kind: award
+  text: 'Received a **Conference Travel Award** to present at **IEEE CDC 2025**{: .plain} in Rio de Janeiro.'
 - date: Jan 2026
   kind: paper
-  text: 'Two papers accepted at L4DC 2026: [[graphs:Flickering Multi-Armed Bandits]] and [[marl:A Unified Framework for Locality in Scalable MARL]].'
+  theme: cont
+  text: '[[Multi-Agent Lipschitz Bandits]] accepted at **AISTATS 2026**{: .plain}.'
+- date: Jan 2026
+  kind: paper
+  text: 'Two papers accepted at **L4DC 2026**{: .plain}: [[graphs:Flickering Multi-Armed Bandits]] and [[marl:A Unified Framework for Locality in Scalable MARL]].'
+- date: Nov 2025
+  kind: award
+  text: Received a **Graduate Research Assistant Fellowship** for full-time research in Spring 2026.
 - date: Sep 2025
   kind: paper
   theme: graphs
-  text: '[[Bandit Learning on Dynamic Graphs]] accepted at the NeurIPS 2025 ARLET workshop.'
+  text: '[[Bandit Learning on Dynamic Graphs]] accepted at the **NeurIPS 2025 ARLET workshop**{: .plain}.'
 - date: Jul 2025
   kind: paper
   theme: cont
-  text: '[[Incentivized Lipschitz Bandits]] accepted at IEEE CDC 2025.'
+  text: '[[Incentivized Lipschitz Bandits]] accepted at **IEEE CDC 2025**{: .plain}.'
+- date: Apr 2025
+  kind: award
+  text: Received the department's **Outstanding Teaching Assistant Award** (1 of 7).
+- date: Apr 2025
+  kind: award
+  text: Received the department's **Outstanding Service Award** (1 of 5).
 - date: Dec 2024
   kind: life
   text: 'Passed the CS Ph.D. **preliminary exam**{: .plain}.'
+- date: Apr 2024
+  kind: award
+  text: 'Received the department''s **Outstanding Research Paper Award** (1 of 5) for my **IEEE ACC 2024**{: .plain} paper.'
+- date: Apr 2024
+  kind: award
+  text: 'Received a **Full Conference Travel Fellowship** to present at **IEEE ACC 2024**{: .plain} in Toronto.'
+- date: Apr 2024
+  kind: award
+  text: Received a **poster award** (1 of 3) at the University of Colorado Boulder Research Expo.
+- date: Mar 2024
+  kind: award
+  text: 'Received a **Publication Recognition Award** for my **IEEE ACC 2024**{: .plain} paper.'
 - date: Mar 2024
   kind: teach
   text: 'Reappointed as a department **Lead TA**{: .plain} for 2024–25.'
 - date: Jan 2024
   kind: paper
   theme: cont
-  text: My first paper, [[Incentivized Exploration in Non-stationary Stochastic Bandits]], accepted at IEEE ACC 2024.
+  text: 'My first paper, [[Incentivized Exploration in Non-stationary Stochastic Bandits]], accepted at **IEEE ACC 2024**{: .plain}.'
 - date: Aug 2023
   kind: talk
   text: 'Gave a **guest lecture on bandits**{: .plain} in the Fall 2023 Advanced Machine Learning course.'
@@ -70,6 +101,9 @@
 - date: Mar 2023
   kind: teach
   text: 'Reappointed as a department **Lead TA**{: .plain} for 2023–24.'
+- date: Sep 2022
+  kind: award
+  text: Received the department's **Early Career Development Fellowship** at the start of my Ph.D.
 - date: Aug 2022
   kind: degree
   text: 'Started my Ph.D. in Computer Science at the **University of Colorado Boulder**{: .plain}.'
@@ -77,14 +111,20 @@
   kind: award
   text: Finished my M.S. with the **Lloyd Botway Award**, the department's highest honor for a graduating master's student.
 - date: Apr 2022
+  kind: award
+  text: Received a **poster award** (1 of 3) at the University of Colorado Boulder Research Expo.
+- date: Apr 2022
   kind: life
-  text: 'Defended my [master''s thesis](/files/ms_thesis.pdf), and was selected as a department **Lead TA**{: .plain}.'
+  text: Defended my [master's thesis](/files/ms_thesis.pdf).
+- date: Apr 2022
+  kind: teach
+  text: 'Selected as a department **Lead TA**{: .plain}.'
 - date: Feb 2022
   kind: degree
   text: 'Admitted to the **CS Ph.D. program**{: .plain} at Colorado, starting Fall 2022.'
 - date: Aug 2019
   kind: degree
-  text: 'Started my M.S. in Computer Science at **CU Boulder**{: .plain}.'
+  text: 'Started my M.S. in Computer Science at the **University of Colorado Boulder**{: .plain}.'
 - date: Dec 2016
   kind: job
   text: 'Joined **Flipkart**{: .plain} in Bangalore as a software engineer on search systems.'

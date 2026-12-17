@@ -8,14 +8,17 @@
   {%- assign p = nil -%}{%- assign th = nil -%}
   {%- if t.paper -%}{%- assign p = site.data.papers | where: "id", t.paper | first -%}{%- assign th = site.data.themes | where: "id", p.theme | first -%}{%- endif -%}
   {%- if th -%}{%- assign col = th.color -%}{%- assign glyph = th.glyph -%}{%- else -%}{%- assign col = 4 -%}{%- assign glyph = "g-play" -%}{%- endif -%}
-  {%- assign vid = t.video -%}{%- assign yt = nil -%}
+  {%- assign vid = t.video -%}{%- assign yt = nil -%}{%- assign ext = false -%}
+  {%- if vid and vid contains "://" -%}{%- assign ext = true -%}{%- endif -%}
   {%- if vid and vid contains "youtube:" -%}{%- assign yt = vid | remove: "youtube:" | strip -%}{%- endif -%}
   {%- capture vsrc %}{% if yt %}youtube:{{ yt }}{% else %}{{ vid | relative_url }}{% endif %}{% endcapture -%}
   {%- capture art -%}
     {%- if p and p.thumb_style == 'drawn' %}{% include thumbs/{{ p.id }}.html %}{% else %}<svg style="color:var(--t{{ col }})" aria-hidden="true"><use href="#{{ glyph }}"/></svg>{% endif -%}
   {%- endcapture %}
   <div class="card th{{ col }}">
-    {%- if vid %}
+    {%- if ext %}
+    <a class="shot{% if p.thumb_style == 'drawn' %} drawn{% endif %}" href="{{ vid }}" target="_blank" rel="noopener" aria-label="Watch the talk: {{ t.title | escape }} (opens in a new tab)" tabindex="-1">{{ art }}<span class="play"></span></a>
+    {%- elsif vid %}
     <button type="button" class="shot{% if p.thumb_style == 'drawn' %} drawn{% endif %}" data-video="{{ vsrc }}"{% if t.poster %} data-poster="{{ t.poster | relative_url }}"{% endif %} data-title="{{ t.title | escape }}" aria-label="Watch the talk: {{ t.title | escape }}">{{ art }}<span class="play"></span></button>
     {%- elsif t.slides %}
     <a class="shot{% if p.thumb_style == 'drawn' %} drawn{% endif %}" href="{{ t.slides | relative_url }}" target="_blank" rel="noopener" aria-label="Slides: {{ t.title | escape }}" tabindex="-1">{{ art }}</a>
@@ -26,7 +29,8 @@
     <p class="meta">{{ t.where }}</p>
     <p class="tlinks">
       {%- if t.slides %}<a href="{{ t.slides | relative_url }}" target="_blank" rel="noopener">Slides</a>{% else %}<span class="later">Slides soon</span>{% endif -%}
-      {%- if vid %}<a href="{% if yt %}https://www.youtube.com/watch?v={{ yt }}{% else %}{{ vid | relative_url }}{% endif %}" class="watch" data-video="{{ vsrc }}"{% if t.poster %} data-poster="{{ t.poster | relative_url }}"{% endif %} data-title="{{ t.title | escape }}">Video{% if t.length %} · {{ t.length }}{% endif %}</a>{% endif -%}
+      {%- if ext %}<a href="{{ vid }}" target="_blank" rel="noopener">Video{% if t.length %} · {{ t.length }}{% endif %}</a>
+      {%- elsif vid %}<a href="{% if yt %}https://www.youtube.com/watch?v={{ yt }}{% else %}{{ vid | relative_url }}{% endif %}" class="watch" data-video="{{ vsrc }}"{% if t.poster %} data-poster="{{ t.poster | relative_url }}"{% endif %} data-title="{{ t.title | escape }}">Video{% if t.length %} · {{ t.length }}{% endif %}</a>{% endif -%}
       {%- if p and p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener">Paper</a>{% endif -%}
     </p>
   </div>

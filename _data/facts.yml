@@ -5,7 +5,7 @@
 #   link:   optional address of something to read; the source becomes that link (or "read" if there is no source)
 #   video:  optional address of a film; shown as "film" in the same parentheses
 #   sketch: optional drawing beside the fact, an id from _includes/art/fact-sketches.html
-#           (erdos, cricket, bandit, plane, walk, riffle, fan, menace, theseus)
+#           (erdos, cricket, bandit, plane, walk, riffle, fan, theseus, steel, guitar, reel)
 #   Links inside text work too, as in the first fact. Count the source and "film" toward the 120 characters.
 
 - text: 'My <a href="https://en.wikipedia.org/wiki/Erd%C5%91s_number">Erdős number</a> is 4 and my <a href="https://www.csauthors.net/sourav-chakraborty-009/">Dijkstra number</a> is 5: four coauthor links from Paul Erdős, five from Edsger Dijkstra.'
@@ -29,8 +29,13 @@
 - text: A deck has about 8 × 10<sup>67</sup> orders, so a well-shuffled one is almost surely in an order never seen before.
   link: https://math.hmc.edu/funfacts/?p=226
   sketch: fan
-- text: 'In 1961 Donald Michie built <a href="https://en.wikipedia.org/wiki/Matchbox_Educable_Noughts_and_Crosses_Engine">MENACE</a>, a tic-tac-toe player that learned by reward, from 304 matchboxes and colored beads.'
-  sketch: menace
 - text: 'In 1950 Claude Shannon built <a href="https://www.technologyreview.com/2018/12/19/138508/mighty-mouse/">Theseus</a>, a mouse that learned a maze with telephone relays hidden under the floor.'
   video: https://www.youtube.com/watch?v=_9_AEVQ_p74
   sketch: theseus
+- text: I grew up in Jamshedpur, India's Steel City. Most towns get a factory; this factory got a town.
+  link: https://en.wikipedia.org/wiki/Jamshedpur
+  sketch: steel
+- text: I have been singing and playing the guitar for as long as I can remember, a few times on a stage.
+  sketch: guitar
+- text: 'Every film I watch goes on my <a href="https://letterboxd.com/souravchk/">Letterboxd</a>, every book I finish on <a href="https://www.goodreads.com/user/show/50985172-sourav-chakraborty">Goodreads</a>. Recommendations welcome.'
+  sketch: reel

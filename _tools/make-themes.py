@@ -72,7 +72,8 @@ def contrast(a, b):
 # warm: the colours the CSS is written in
 SURF = dict(paper='#fbf8f1', card='#fffdf8', tint='#f3ecdf', rule='#e2dacb', edge='#a39c8e', ink='#1c1a17', muted='#4f4a42')
 BASES = dict(t1='#d97000', t2='#a0124b', t3='#2e7d1f', t4='#5b2bc4', t5='#0b7285', t6='#8a5a2b',
-             accent='#c0632f', link='#002bd6', navy='#1f3d8f', say='#00936f', fun='#c4066b', red='#d33c2f', award='#a0124c')
+             accent='#c0632f', link='#002bd6', navy='#1f3d8f', say='#00936f', fun='#c4066b', red='#d33c2f', award='#0a7a50')
+AWARD_SOFT = {'science': '#d9efe5', 'tufte': '#e2ede6'}   # the pale award colour behind the icons (--award-soft)
 GOLD = ['#ffe39a', '#6e3d00']   # the Best Paper highlight, the same in every theme
 PROTECT = ['#ebc3a0', '#efc5a4', '#6b3d27', '#e4687a', '#1a1613', '#1d140f', '#24262c', '#2f3438', '#5a4e46', '#132a66']  # comic skin, hair, clothes
 TEXT_ROLES = {'t1', 't2', 't3', 't4', 't5', 't6', 'accent', 'link', 'navy', 'say', 'fun', 'red', 'award'}
@@ -92,16 +93,18 @@ THEMES = {
     # the ggsci "aaas" palette, modelled on Science figures; white paper, pure greys
     'science': palette(dict(paper='#ffffff', card='#ffffff', tint='#f3f4f6', rule='#e1e4e8', edge='#9aa1a9', ink='#111111', muted='#4a4a4a'),
                        dict(t1='#ee0000', t2='#a20056', t3='#008b45', t4='#631879', t5='#008280', t6='#5f559b',
-                            accent='#bb0021', link='#3b4992', navy='#3b4992', say='#008b45', fun='#a20056', red='#ee0000', award='#bb0021'), (0, 0.0)),
+                            accent='#bb0021', link='#3b4992', navy='#3b4992', say='#008b45', fun='#a20056', red='#ee0000', award='#007a52'), (0, 0.0)),
     # Tufte CSS paper and ink, every hue toned down
     'tufte': palette(dict(paper='#fffff8', card='#fffffb', tint='#f4f4ea', rule='#e2e2d6', edge='#a2a296', ink='#111111', muted='#4a4a44'),
                      dict(t1='#b5512b', t2='#8c2a3c', t3='#3f6e3a', t4='#53477f', t5='#2c6a70', t6='#76603f',
-                          accent='#a33a2a', link='#1f4e79', navy='#24406e', say='#3f6e3a', fun='#8c2a3c', red='#a33a2a', award='#8c2a3c'), (100, 0.6)),
+                          accent='#a33a2a', link='#1f4e79', navy='#24406e', say='#3f6e3a', fun='#8c2a3c', red='#a33a2a', award='#2e6b50'), (100, 0.6)),
 }
 
 def nearest_base(c):
     best, bd = None, 9
     for k, b in BASES.items():
+        if k == 'award':   # only the award colour itself maps to it; other greens follow t3 and say
+            continue
         Lb, Cb, Hb = oklch(b)
         dh = min(abs(c[2] - Hb), 360 - abs(c[2] - Hb)) / 180
         d = dh * 2.0 + abs(math.log((c[1] + 0.02) / (Cb + 0.02))) * 0.25
@@ -185,7 +188,7 @@ def css_overrides(css, name, P):
                 for d in body.split(';'):
                     if ':' in d and HEX.search(d):
                         prop, val = [x.strip() for x in d.split(':', 1)]
-                        val = P['bases']['award'] if prop == '--award' else HEX.sub(lambda m: map_colour(m.group(0).lower(), P), val)
+                        val = P['bases']['award'] if prop == '--award' else AWARD_SOFT[name] if prop == '--award-soft' else HEX.sub(lambda m: map_colour(m.group(0).lower(), P), val)
                         decls.append('%s: %s' % (prop, val))
                 if decls:
                     res.append(', '.join(scope(x.strip()) for x in sel.split(',')) + ' { ' + '; '.join(decls) + '; }')
