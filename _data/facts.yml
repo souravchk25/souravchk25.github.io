@@ -5,15 +5,13 @@
 #   link:   optional address of something to read; the source becomes that link (or "read" if there is no source)
 #   video:  optional address of a film; shown as "film" in the same parentheses
 #   sketch: optional drawing beside the fact, an id from _includes/art/fact-sketches.html
-#           (erdos, cricket, bandit, plane, walk, riffle, fan, theseus, steel, guitar, reel)
+#           (erdos, cricket, plane, walk, riffle, fan, theseus, steel, guitar, reel)
 #   Links inside text work too, as in the first fact. Count the source and "film" toward the 120 characters.
 
 - text: 'My <a href="https://en.wikipedia.org/wiki/Erd%C5%91s_number">Erdős number</a> is 4 and my <a href="https://www.csauthors.net/sourav-chakraborty-009/">Dijkstra number</a> is 5: four coauthor links from Paul Erdős, five from Edsger Dijkstra.'
   sketch: erdos
 - text: I played cricket for a local club near home, and later for Flipkart's corporate team.
   sketch: cricket
-- text: 'Thompson sampling dates to <a href="https://doi.org/10.1093/biomet/25.3-4.285">1933</a>, nineteen years before Robbins posed the bandit problem in <a href="https://doi.org/10.1090/S0002-9904-1952-09620-8">1952</a>.'
-  sketch: bandit
 - text: In World War II the bandit problem so drained Allied analysts that someone proposed dropping it on Germany.
   source: Whittle, 1979
   link: https://doi.org/10.1111/j.2517-6161.1979.tb01068.x
