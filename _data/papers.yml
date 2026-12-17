@@ -128,7 +128,7 @@
   title: 'Kernelized Linear Attention: Breaking the Capacity Wall with Symmetric Cones'
   url: https://arxiv.org/abs/2607.17419
   authors: Ayoub Ghriss, Sourav Chakraborty
-  venue: 15th International Conference on Learning Representations
+  venue: 15th International Conference on Learning Representations, San Francisco, USA
   abbr: ICLR 2027
   acronym: ICLR
   tldr: Associative recall in linear attention as a sphere-packing problem, with feature maps over self-dual symmetric cones. Rank-one PSD features enlarge the recurrent state without adding parameters. My part was the mathematics.
