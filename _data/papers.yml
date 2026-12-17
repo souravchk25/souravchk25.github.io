@@ -115,17 +115,16 @@
   note: arXiv link soon
 - id: kata
   n: 10
-  year: 2026
+  year: 2027
   start: true
   short: 'Linear attention''s recall read as sphere packing; PSD features over symmetric cones enlarge the state for free.'
   thumb_style: drawn
   theme: fm
   title: 'Kernelized Linear Attention: Breaking the Capacity Wall with Symmetric Cones'
   url: https://arxiv.org/abs/2607.17419
-  badges:
-  - type: rev
-    text: under review
   authors: Ayoub Ghriss, Sourav Chakraborty
+  venue: 15th International Conference on Learning Representations
+  abbr: ICLR 2027
   tldr: Associative recall in linear attention as a sphere-packing problem, with feature maps over self-dual symmetric cones. Rank-one PSD features enlarge the recurrent state without adding parameters. My part was the mathematics.
   links:
   - label: arXiv
