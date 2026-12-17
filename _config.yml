@@ -17,7 +17,7 @@ cv: /files/cv.pdf
 
 # ---------------------------------------------------------------- landing page switches
 landing:
-  job_note: true          # the "I am looking for ... roles" box (text in _data/profile.yml)
+  job_note: true          # the "I am open to ... roles" box (text in _data/profile.yml)
   random_fact: true       # the fact with the die (facts in _data/facts.yml)
   comic: regret           # a file name from _includes/comics/, or false for no comic
   theme_cards: true       # the row of research theme cards

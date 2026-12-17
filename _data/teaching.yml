@@ -9,8 +9,8 @@ stats:
     text: students supported as a teaching assistant
   - num: '10+'
     text: semesters as a teaching assistant
-  - num: '280+'
-    text: TAs, graders, and staff onboarded as Lead TA
+  - num: '300+'
+    text: TAs and graders onboarded as Lead TA
 
 honors:
   - name: Outstanding Teaching Assistant Award
@@ -44,7 +44,7 @@ roles:
     icon: g-team
     points:
       - 'Selected through a teaching review and interviews, and reappointed for three consecutive years.'
-      - 'Ran TA hiring interviews and the annual onboarding for **280+** TAs, graders, and instructional staff.'
+      - 'Ran TA hiring interviews and onboarding for the department''s **100+** TAs and graders each year, **300+** over three years.'
       - 'Organized training workshops and mentored new graduate TAs.'
       - 'Served as the TAs'' liaison with department leadership.'
 

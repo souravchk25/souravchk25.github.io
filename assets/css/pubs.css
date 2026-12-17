@@ -44,6 +44,7 @@ a.pn:hover { text-decoration: none; box-shadow: 0 0 0 3px var(--soft); }
 /* one paper */
 .plist-wrap .pub { display: grid; grid-template-columns: 1.75rem 112px minmax(0, 1fr); grid-template-areas: "n thumb body"; gap: 0.85rem;
   padding: 0.45rem 0.65rem; margin: 0.15rem -0.65rem; border-radius: 8px; align-items: start; scroll-margin-top: 1rem; }
+.plist-wrap .pub[hidden] { display: none; }  /* filtered out; without this, display: grid above would keep it on the page */
 .plist-wrap .pub > .pn { grid-area: n; margin-top: 0.1rem; }
 .plist-wrap .pub > .pthumb { grid-area: thumb; }
 .plist-wrap .pub > .pbody { grid-area: body; min-width: 0; }

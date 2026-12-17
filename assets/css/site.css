@@ -217,7 +217,8 @@ details.more > div { font-size: 0.94rem; padding: 0.4rem 0 0 0.8rem; border-left
 .authors { font-size: 0.9rem; margin: 0; }
 .authors small { font-family: var(--sans); font-size: 0.72rem; color: var(--muted); margin-left: 0.3rem; }
 .me { font-weight: 700; text-decoration: underline; text-decoration-color: var(--c); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
-.venue { font-size: 0.9rem; color: var(--muted); margin: 0.05rem 0 0.2rem; }
+.venue { font-size: 0.9rem; font-style: italic; color: var(--ink); margin: 0.05rem 0 0.2rem; }
+.venue > span { font-style: normal; }  /* the colored tag beside the name stays upright */
 .abbr { font-family: var(--sans); font-weight: 700; font-size: 0.76rem; color: var(--c); background: var(--soft); padding: 0.04rem 0.38rem; border-radius: 3px; margin-left: 0.3rem; white-space: nowrap; }
 .badge { font-family: var(--sans); font-weight: 700; font-size: 0.74rem; padding: 0.05rem 0.42rem; border-radius: 3px; margin-left: 0.3rem; white-space: nowrap; vertical-align: 0.08em; }
 .b-bp { background: var(--gold-bg); color: var(--gold-ink); } .b-oral { background: var(--award); color: #fff; }
