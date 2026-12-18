@@ -131,7 +131,7 @@
   venue: 15th International Conference on Learning Representations, San Francisco, USA
   abbr: ICLR 2027
   acronym: ICLR
-  tldr: Associative recall in linear attention as a sphere-packing problem, with feature maps over self-dual symmetric cones. Rank-one PSD features enlarge the recurrent state without adding parameters. My part was the mathematics.
+  tldr: Associative recall in linear attention as a sphere-packing problem, with feature maps over self-dual symmetric cones. Rank-one PSD features enlarge the recurrent state without adding parameters.
   links:
   - label: arXiv
     url: https://arxiv.org/abs/2607.17419
@@ -193,7 +193,7 @@
 - id: incentivized-nonstationary
   n: 1
   year: 2024
-  short: 'Incentivized exploration when rewards change abruptly or drift. Grew out of my M.S. thesis.'
+  short: 'Incentivized exploration when rewards change abruptly or drift.'
   thumb_style: drawn
   theme: cont
   title: Incentivized Exploration in Non-stationary Stochastic Bandits
@@ -202,7 +202,7 @@
   venue: 2024 American Control Conference, Toronto
   abbr: IEEE ACC 2024
   acronym: ACC
-  tldr: Incentivized exploration when rewards change abruptly or drift, and payments bias the feedback. Near-optimal algorithms for both cases. This grew out of my M.S. thesis.
+  tldr: Incentivized exploration when rewards change abruptly or drift, and payments bias the feedback. Near-optimal algorithms for both cases.
   links:
   - label: arXiv
     url: https://arxiv.org/abs/2403.10819
