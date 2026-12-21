@@ -73,7 +73,7 @@
   theme: graphs
   title: Bandit Learning on Dynamic Graphs
   url: https://openreview.net/forum?id=1kSkM0IF7K
-  authors: Sourav Chakraborty*, Amit Kiran Rege*, Claire Monteleoni, Lijun Chen
+  authors: Amit Kiran Rege*, Sourav Chakraborty*, Claire Monteleoni, Lijun Chen
   equal: true
   venue: NeurIPS 2025 Workshop on Aligning Reinforcement Learning Experimentalists and Theorists, San Diego
   abbr: NeurIPS 2025 workshop
@@ -114,7 +114,7 @@
   badges:
   - type: rev
     text: under review
-  authors: Sourav Chakraborty*, Amit Kiran Rege*, Adam Wierman, Lijun Chen
+  authors: Amit Kiran Rege*, Sourav Chakraborty*, Adam Wierman, Lijun Chen
   equal: true
   tldr: What delayed messages between agents do to what networked MARL can learn.
   note: arXiv link soon
@@ -162,7 +162,7 @@
   thumb_style: drawn
   theme: cont
   title: Decentralized Lipschitz Bandits with Proximity Collisions
-  authors: Sourav Chakraborty*, Amit Kiran Rege*, Lijun Chen
+  authors: Amit Kiran Rege*, Sourav Chakraborty*, Lijun Chen
   equal: true
   venue: 41st Annual Conference of the Association for the Advancement of Artificial Intelligence, Montréal, Canada
   abbr: AAAI 2027
