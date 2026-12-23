@@ -84,6 +84,8 @@
   links:
   - label: OpenReview
     url: https://openreview.net/forum?id=1kSkM0IF7K
+  - label: PDF
+    url: https://openreview.net/pdf?id=1kSkM0IF7K
 - id: locality-marl
   n: 5
   year: 2026
@@ -139,6 +141,8 @@
   links:
   - label: arXiv
     url: https://arxiv.org/abs/2607.17419
+  - label: PDF
+    url: https://arxiv.org/pdf/2607.17419
 - id: multi-agent-lipschitz
   n: 4
   year: 2026
@@ -199,6 +203,8 @@
     url: https://arxiv.org/abs/2508.19466
   - label: IEEE
     url: https://ieeexplore.ieee.org/document/11312562
+  - label: PDF
+    url: https://arxiv.org/pdf/2508.19466
   - label: Slides
     url: /files/talks/incentivized-lipschitz-cdc-2025.pdf
 - id: incentivized-nonstationary
@@ -219,6 +225,8 @@
     url: https://arxiv.org/abs/2403.10819
   - label: IEEE
     url: https://ieeexplore.ieee.org/document/10644966
+  - label: PDF
+    url: https://arxiv.org/pdf/2403.10819
   - label: M.S. thesis
     url: files/ms_thesis.pdf
   - label: Slides
