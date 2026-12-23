@@ -3,7 +3,7 @@
    The warm theme is the CSS as written; colours inside SVG are rewritten by assets/js/theme.js. */
 
 /* ---- science: from site.css ---- */
-html[data-theme="science"] { --paper: #ffffff; --card: #ffffff; --tint: #f3f4f6; --ink: #111111; --muted: #4a4a4a; --rule: #e1e4e8; --link: #3b4992; --edge: #9aa1a9; --accent: #bb0021; --say: #008b45; --fun: #a20056; --t1: #ee0000; --t1-soft: #ededed; --t2: #a20056; --t2-soft: #e5e5e5; --t3: #008b45; --t3-soft: #ebebeb; --t4: #631879; --t4-soft: #e6e6e6; --t5: #008280; --t5-soft: #e9e9e9; --t6: #5f559b; --t6-soft: #e8e8e8; --award: #007a52; --award-soft: #d9efe5; --gold-bg: #ffe39a; --gold-ink: #6e3d00; }
+html[data-theme="science"] { --paper: #ffffff; --card: #ffffff; --tint: #f3f4f6; --ink: #111111; --muted: #4a4a4a; --rule: #e1e4e8; --link: #3b4992; --edge: #9aa1a9; --accent: #bb0021; --say: #008b45; --fun: #a20056; --t1: #ee0000; --t1-soft: #ededed; --t2: #a20056; --t2-soft: #e5e5e5; --t3: #008b45; --t3-soft: #ebebeb; --t4: #631879; --t4-soft: #e6e6e6; --t5: #008280; --t5-soft: #e9e9e9; --t6: #5f559b; --t6-soft: #e8e8e8; --award: #007a52; --award-soft: #d9efe5; --hl: #be001d; --gold-bg: #ffe39a; --gold-ink: #6e3d00; }
 :where(html[data-theme="science"]) .map-graph .edge { stroke: #757575; }
 :where(html[data-theme="science"]) .tile.c7 { --soft: #e9e9e9; }
 :where(html[data-theme="science"]) .bd-bar { fill: #e7e7e7; stroke: #9aa1a9; }
@@ -104,7 +104,7 @@ html[data-theme="science"] { --paper: #ffffff; --card: #ffffff; --tint: #f3f4f6;
 :where(html[data-theme="science"]) .figq .fq-dot.old { fill: #ffffff; stroke: #ee0000; }
 
 /* ---- tufte: from site.css ---- */
-html[data-theme="tufte"] { --paper: #fffff8; --card: #fffffb; --tint: #f4f4ea; --ink: #111111; --muted: #4a4a44; --rule: #e2e2d6; --link: #1f4e79; --edge: #a2a296; --accent: #a33a2a; --say: #3f6e3a; --fun: #8c2a3c; --t1: #b5512b; --t1-soft: #f1eede; --t2: #8c2a3c; --t2-soft: #e8e6d8; --t3: #3f6e3a; --t3-soft: #edebdd; --t4: #53477f; --t4-soft: #e9e6d7; --t5: #2c6a70; --t5-soft: #ebeadf; --t6: #76603f; --t6-soft: #eae8de; --award: #2e6b50; --award-soft: #e2ede6; --gold-bg: #ffe39a; --gold-ink: #6e3d00; }
+html[data-theme="tufte"] { --paper: #fffff8; --card: #fffffb; --tint: #f4f4ea; --ink: #111111; --muted: #4a4a44; --rule: #e2e2d6; --link: #1f4e79; --edge: #a2a296; --accent: #a33a2a; --say: #3f6e3a; --fun: #8c2a3c; --t1: #b5512b; --t1-soft: #f1eede; --t2: #8c2a3c; --t2-soft: #e8e6d8; --t3: #3f6e3a; --t3-soft: #edebdd; --t4: #53477f; --t4-soft: #e9e6d7; --t5: #2c6a70; --t5-soft: #ebeadf; --t6: #76603f; --t6-soft: #eae8de; --award: #2e6b50; --award-soft: #e2ede6; --hl: #8a211d; --gold-bg: #ffe39a; --gold-ink: #6e3d00; }
 :where(html[data-theme="tufte"]) .map-graph .edge { stroke: #77766c; }
 :where(html[data-theme="tufte"]) .tile.c7 { --soft: #eceadf; }
 :where(html[data-theme="tufte"]) .bd-bar { fill: #e9e7dc; stroke: #a2a296; }

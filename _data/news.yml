@@ -16,10 +16,7 @@
   kind: paper
   celebrate: true
   theme: quantum
-  text: '[[Non-Stationary Quantum Bandits under a Variation Budget]], led by Jiarui Hu, selected for an **oral presentation** at **AAAI 2027**{: .plain}.'
-- date: Dec 2026
-  kind: paper
-  text: 'New on arXiv: [[cont:Decentralized Lipschitz Bandits with Proximity Collisions]], [[quantum:Non-Stationary Quantum Bandits under a Variation Budget]] and [[quantum:On Regret Bounds of Quantum Bandit Algorithms]].'
+  text: '[[Non-Stationary Quantum Bandits under a Variation Budget]] selected for an **oral presentation** at **AAAI 2027**{: .plain}.'
 - date: Dec 2026
   kind: paper
   celebrate: true

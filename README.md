@@ -105,8 +105,8 @@ play button and the video opens in a player on the page. Before adding an `.mp4`
 with "optimize for web" (fast start) so browsers can start playing it before it fully loads.
 Slide sources (`.pptx`, `.tex`) go in `_src/talks/`, which is not published.
 
-New CV: save it in `files/` as `Sourav_Chakraborty_CV_<MonYY>.pdf` (now `Sourav_Chakraborty_CV_Dec26.pdf`), copy it over
-`files/cv.pdf`, and delete the older dated copy. Every CV link on the site points to `files/cv.pdf`, so that name never changes.
+New CV: copy it over `files/cv.pdf`, whatever its original name, and keep no other copy. Every CV link on the site points
+to `files/cv.pdf`, so that name never changes. The site's CV uses the gmail address, not the colorado.edu one.
 
 Turn a landing block off: set it to `false` under `landing:` in `_config.yml`.
 

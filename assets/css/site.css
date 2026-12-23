@@ -12,7 +12,7 @@
   --t1: #d97000; --t1-soft: #fcebd3;  --t2: #a0124b; --t2-soft: #f8dde6;
   --t3: #2e7d1f; --t3-soft: #e2f0da;  --t4: #5b2bc4; --t4-soft: #e9e1fa;
   --t5: #0b7285; --t5-soft: #d8eef2;  --t6: #8a5a2b; --t6-soft: #f2e6d8;
-  --award: #0a7a50; --award-soft: #dcefe5; --gold-bg: #ffe39a; --gold-ink: #6e3d00;
+  --award: #0a7a50; --award-soft: #dcefe5; --hl: #b3122e; --gold-bg: #ffe39a; --gold-ink: #6e3d00;
 }
 :root {
   --air: 0px; /* extra room, grows with window height so the first screen ends at the rule */
@@ -221,7 +221,9 @@ details.more > div { font-size: 0.94rem; padding: 0.4rem 0 0 0.8rem; border-left
 .venue > span { font-style: normal; }  /* the colored tag beside the name stays upright */
 .abbr { font-family: var(--sans); font-weight: 700; font-size: 0.76rem; color: var(--c); background: var(--soft); padding: 0.04rem 0.38rem; border-radius: 3px; margin-left: 0.3rem; white-space: nowrap; }
 .badge { font-family: var(--sans); font-weight: 700; font-size: 0.74rem; padding: 0.05rem 0.42rem; border-radius: 3px; margin-left: 0.3rem; white-space: nowrap; vertical-align: 0.08em; }
-.b-bp { background: var(--gold-bg); color: var(--gold-ink); } .b-oral { background: var(--award); color: #fff; }
+.b-bp { background: var(--gold-bg); color: var(--gold-ink); } .b-oral { background: var(--hl); color: #fff; }
+/* honors carry a small trophy (Font Awesome, loaded on every page); on the crimson Oral badge it is white like the text */
+.b-bp::before, .b-oral::before { font-family: "Font Awesome 6 Free"; font-weight: 900; content: "\f091"; margin-right: 0.3em; font-size: 0.9em; }
 .b-rev { background: var(--tint); color: var(--muted); }
 .tldr { font-size: 0.93rem; margin: 0 0 0.15rem; }
 .res-links { font-family: var(--sans); font-size: 0.8rem; font-weight: 700; }
@@ -407,14 +409,14 @@ html[data-chips="off"] .glance { display: none; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
 /* ---------- emphasis in Markdown text ---------- */
-/* **bold** in the intro and the news is an honor, shown in the award colour (an emerald; paper titles in the news are all link blue, so the two never meet); in the job note it marks a role */
-.news strong { color: var(--award); font-weight: 700; }
+/* **bold** in the intro and the news is an honor, shown in the highlight colour (a crimson, as on the CV; paper titles in the news are all link blue, so the two never meet); in the job note it marks a role */
+.news strong { color: var(--hl); font-weight: 700; }
 .news strong.plain { color: var(--ink); font-size: inherit; } /* .plain is also the list class, which sets a size */
 .news .tada { font-size: 0.9em; line-height: 1; }
 .intro-prose strong { color: var(--ink); font-weight: 700; }
 .intro-prose a { font-weight: 700; }
-.intro-prose strong.aw { color: var(--award); }  /* award names: the award colour, unlike the black keyword bold */
-.intro-prose .awc { color: var(--award); }        /* what the award means: the award colour, not bold */
+.intro-prose strong.aw { color: var(--hl); }  /* award names: the highlight colour, unlike the black keyword bold */
+.intro-prose .awc { color: var(--hl); }        /* what the award means: the award colour, not bold */
 .intro-prose a.jump { font-family: var(--sans); font-weight: 400; font-size: 0.78em; color: var(--muted); margin-left: 0.15em; padding: 0 0.1em; }  /* small arrow after a topic: jumps to its section */
 .intro-prose a.jump:hover { color: var(--link); text-decoration: none; }
 .market strong { color: var(--ink); font-weight: 700; }
