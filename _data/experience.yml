@@ -31,7 +31,7 @@ roles:
       - '**Multi-agent bandits.** A communication-free protocol for [many players sharing a continuous action space](/research/#t-cont) (AISTATS ''26), and a method for agents that collide whenever they come too close (AAAI ''27).'
       - '**Incentivized exploration.** Algorithms that pay short-sighted agents to explore although the payments bias their feedback (IEEE ACC ''24, IEEE CDC ''25).'
       - '**Foundation models.** [Kernelized linear attention](/research/#t-fm), which treats recall as a packing problem (ICLR ''27).'
-      - '**Mentoring.** Mentor two Ph.D. students in the group; one led our AAAI ''27 paper on [quantum bandits](/research/#t-quantum), and a second paper with both is under review.'
+      - '**Mentoring.** Mentor two Ph.D. students in the group; one led our paper on [quantum bandits](/research/#t-quantum) (Oral, AAAI ''27), and a second paper with both is under review.'
 
   - org: Flipkart
     org_url: https://www.linkedin.com/company/flipkart/
