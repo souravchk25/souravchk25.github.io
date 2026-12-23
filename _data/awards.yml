@@ -45,10 +45,10 @@ groups:
     items:
       - name: Outstanding Teaching Assistant Award
         years: '2025'
-        line: 'For teaching and TA leadership; one of seven recipients among 110+ TAs.'
+        line: 'For teaching; one of seven recipients among 110+ TAs.'
       - name: Outstanding Service Award
         years: '2025'
-        line: 'For Lead TA and graduate committee service; one of five recipients.'
+        line: 'For Lead TA service; one of five recipients among all the department''s M.S. and Ph.D. students.'
 
   - title: Fellowships and travel
     icon: g-ribbon

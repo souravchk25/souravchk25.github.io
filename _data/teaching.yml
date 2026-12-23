@@ -15,10 +15,10 @@ stats:
 honors:
   - name: Outstanding Teaching Assistant Award
     year: 2025
-    why: for teaching and TA leadership
+    why: for teaching
   - name: Outstanding Service Award
     year: 2025
-    why: for Lead TA and graduate committee service
+    why: for Lead TA service
 
 # Role cards. icon: a symbol id from _includes/icons.html
 #   courses: code, name, term (optional), students (optional)

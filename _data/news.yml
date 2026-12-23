@@ -14,6 +14,9 @@
 
 - date: Dec 2026
   kind: paper
+  text: 'New on arXiv: [[cont:Decentralized Lipschitz Bandits with Proximity Collisions]], [[quantum:Non-Stationary Quantum Bandits under a Variation Budget]] and [[quantum:On Regret Bounds of Quantum Bandit Algorithms]].'
+- date: Dec 2026
+  kind: paper
   celebrate: true
   theme: fm
   text: '[[Kernelized Linear Attention: Breaking the Capacity Wall with Symmetric Cones]] accepted at **ICLR 2027**{: .plain}.'

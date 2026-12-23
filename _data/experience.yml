@@ -13,8 +13,8 @@ roles:
     role: Visiting Student Researcher, Computing and Mathematical Sciences
     with: Hosted by [Steven Low](http://netlab.caltech.edu/) and [Adam Wierman](https://adamwierman.com/)
     points:
-      - '**Multi-agent RL over large networks.** Decentralized learning methods whose cost stays local as the number of agents grows, built on our spectral theory of [locality](/research/#t-marl).'
-      - '**Communication delay at scale.** How delayed information between agents changes learning in networked MARL (under review).'
+      - '**Communication delay.** What networked agents lose when information reaches them late, with Adam Wierman (under review).'
+      - '**Scalable multi-agent RL.** Decentralized learning whose cost stays local as the number of agents grows, building on our theory of [locality](/research/#t-marl).'
       - '**Talks.** Flickering Multi-Armed Bandits and Locality in Scalable MARL, to the RSRG and FALCON groups.'
 
   - org: University of Colorado Boulder
@@ -26,11 +26,12 @@ roles:
     role: Graduate Research Assistant, Department of Computer Science
     with: Advised by [Lijun Chen](https://spot.colorado.edu/~lich1539/)
     points:
-      - '**Scalable multi-agent RL.** Showed that locality in decentralized MARL depends on the policy, with a spectral condition under which agents plan with nearby agents only and the error decays exponentially in the communication radius (L4DC ''26).'
-      - '**Bandits on dynamic graphs.** Introduced [Flickering Multi-Armed Bandits](/research/#t-graphs), where an evolving random graph limits which arms the learner can reach, with near-optimal regret and a matching lower bound (Best Paper Runner-Up and Oral, L4DC ''26); follow-ups on learnability under local movement (NeurIPS ''25 workshop) and local explore-then-commit under sliding-window mixing (IEEE CDC ''26).'
-      - '**Continuous, multi-agent, and incentivized bandits.** [Algorithms](/research/#t-cont) that pay myopic agents to explore despite payment-biased feedback (IEEE ACC ''24, IEEE CDC ''25), a communication-free multi-player protocol over continuous actions with near-optimal regret (AISTATS ''26), and its extension to proximity collisions (AAAI ''27).'
-      - '**LLMs and quantum bandits.** [Kernelized linear attention](/research/#t-fm) over symmetric cones for associative recall (ICLR ''27), and two papers on [quantum bandit](/research/#t-quantum) regret, one at AAAI ''27 and one under review.'
-      - '**End to end.** I lead projects from problem formulation through proofs, writing, and rebuttals with my co-authors.'
+      - '**Multi-agent RL.** Showed that [locality](/research/#t-marl) in networked multi-agent RL depends on the policy, and gave a spectral condition under which agents can plan with nearby agents only (L4DC ''26).'
+      - '**Bandits on changing graphs.** Introduced [Flickering Multi-Armed Bandits](/research/#t-graphs), where an evolving graph restricts which arms can be reached, with near-optimal regret and a lower bound (Best Paper Runner-Up and Oral, L4DC ''26). Extended to general graph sequences (NeurIPS ''25 workshop, IEEE CDC ''26).'
+      - '**Multi-agent bandits.** A communication-free protocol for [many players sharing a continuous action space](/research/#t-cont) (AISTATS ''26), and a method for agents that collide whenever they come too close (AAAI ''27).'
+      - '**Incentivized exploration.** Algorithms that pay short-sighted agents to explore although the payments bias their feedback (IEEE ACC ''24, IEEE CDC ''25).'
+      - '**Foundation models.** [Kernelized linear attention](/research/#t-fm), which treats recall as a packing problem (ICLR ''27).'
+      - '**Mentoring.** Mentor two Ph.D. students in the group; one led our AAAI ''27 paper on [quantum bandits](/research/#t-quantum), and a second paper with both is under review.'
 
   - org: Flipkart
     org_url: https://www.linkedin.com/company/flipkart/
