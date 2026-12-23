@@ -227,6 +227,17 @@ details.more > div { font-size: 0.94rem; padding: 0.4rem 0 0 0.8rem; border-left
 .res-links { font-family: var(--sans); font-size: 0.8rem; font-weight: 700; }
 .res-links a { margin-right: 0.9em; }
 .res-links .na { color: var(--muted); font-weight: 400; }
+/* paper links as small buttons: an icon in the paper's thread color, the label in ink (Publications, the Research panel and thread pages) */
+.plist-wrap .res-links, .paper .res-links { display: flex; flex-wrap: wrap; column-gap: 0.4rem; row-gap: 0.35rem; align-items: center; margin-top: 0.45rem; }
+.plist-wrap .res-links > a:not(.ptag), .plist-wrap .res-links .psum, .paper .res-links > a:not(.ptag), .paper .res-links .psum {
+  display: inline-flex; align-items: center; gap: 0.36rem; margin: 0; padding: 0.2rem 0.62rem 0.2rem 0.5rem;
+  border: 1px solid var(--rule); border-radius: 999px; background: var(--card);
+  color: var(--ink); font-weight: 600; font-size: 0.72rem; line-height: 1.3; text-decoration: none;
+  transition: border-color 0.15s, color 0.15s, background 0.15s; }
+.plist-wrap .res-links > a:not(.ptag) i, .plist-wrap .res-links .psum i, .paper .res-links > a:not(.ptag) i, .paper .res-links .psum i { color: var(--c); font-size: 0.85em; }
+.plist-wrap .res-links > a:not(.ptag):hover, .plist-wrap .res-links .psum:hover, .paper .res-links > a:not(.ptag):hover, .paper .res-links .psum:hover,
+.plist-wrap .res-links .psum[aria-expanded="true"], .paper .res-links .psum[aria-expanded="true"] { border-color: var(--c); color: var(--c); text-decoration: none; }
+.plist-wrap .res-links .na, .paper .res-links .na { margin: 0 0.3rem 0 0.2rem; font-size: 0.72rem; }
 
 /* per-paper and theme figure motion: plays in view and on hover, never forever */
 .anim * { transform-box: fill-box; transform-origin: center; }

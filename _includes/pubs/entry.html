@@ -16,6 +16,7 @@
     {% if p.venue %}{% assign vn = p.venue | split: ", " | first %}<p class="venue"><i>{{ vn }}{% if p.acronym %} ({{ p.acronym }}){% endif %}{{ p.venue | remove_first: vn }}</i></p>{% endif %}
     {% if p.short %}<p class="pshort">{{ p.short }}</p>{% endif %}
     {% if p.tldr %}<p class="tldr j">{{ p.tldr }}</p>{% endif %}
-    <p class="res-links">{% for l in p.links %}<a href="{% if l.url contains '://' %}{{ l.url }}{% else %}{{ l.url | prepend: '/' | replace: '//', '/' | relative_url }}{% endif %}">{{ l.label }}</a>{% endfor %}{% if p.note %}<span class="na">{{ p.note }}</span>{% endif %}{% if p.tldr %}<button type="button" class="psum" aria-expanded="false">Summary</button>{% endif %}<a class="ptag" href="{% if tpage %}{{ tpage.url | relative_url }}{% else %}{{ '/research/#t-' | append: p.theme | relative_url }}{% endif %}" title="Read the thread: {{ t.title }}"><span class="dot"></span>{{ t.tag | default: t.short }}</a></p>
+    {%- capture ptag %}<a class="ptag" href="{% if tpage %}{{ tpage.url | relative_url }}{% else %}{{ '/research/#t-' | append: p.theme | relative_url }}{% endif %}" title="Read the thread: {{ t.title }}"><span class="dot"></span>{{ t.tag | default: t.short }}</a>{% endcapture %}
+    {% include paper-links.html p=p summary=true after=ptag %}
   </div>
 </article>

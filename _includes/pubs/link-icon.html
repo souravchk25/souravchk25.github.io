@@ -1,0 +1,10 @@
+{%- comment -%} The Font Awesome icon for a paper link, picked from its label (include.label). {%- endcomment -%}
+{%- assign k = include.label | downcase -%}
+{%- if k == 'arxiv' -%}fa-solid fa-scroll
+{%- elsif k == 'pdf' -%}fa-regular fa-file-pdf
+{%- elsif k == 'slides' -%}fa-solid fa-person-chalkboard
+{%- elsif k == 'video' -%}fa-solid fa-circle-play
+{%- elsif k == 'poster' -%}fa-regular fa-image
+{%- elsif k == 'code' -%}fa-solid fa-code
+{%- elsif k contains 'thesis' -%}fa-solid fa-graduation-cap
+{%- else -%}fa-solid fa-building-columns{%- endif -%}

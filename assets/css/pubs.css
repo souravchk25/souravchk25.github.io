@@ -83,3 +83,4 @@ a.pn:hover { text-decoration: none; box-shadow: 0 0 0 3px var(--soft); }
   .pub .ptop { flex-direction: column; gap: 0.15rem; }
   .pub .ptop .abbr { order: 2; margin: 0 0 0.1rem; }
 }
+

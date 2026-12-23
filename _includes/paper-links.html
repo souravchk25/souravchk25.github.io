@@ -1,0 +1,8 @@
+{%- comment -%}
+  A paper's row of links (arXiv, PMLR, PDF, Slides, ...) and its grey note, from p.links and p.note in _data/papers.yml.
+  The one place this row is built: the Research panel and thread pages (_includes/paper.html) and Publications
+  (_includes/pubs/entry.html) all include it, so the links always match. include.summary adds the Summary button
+  (Publications only, where the summary is folded). Each link's icon comes from _includes/pubs/link-icon.html.
+{%- endcomment -%}
+{%- assign p = include.p -%}
+<p class="res-links">{% for l in p.links %}<a href="{% if l.url contains '://' %}{{ l.url }}{% else %}{{ l.url | prepend: '/' | replace: '//', '/' | relative_url }}{% endif %}"><i class="{% include pubs/link-icon.html label=l.label %}" aria-hidden="true"></i>{{ l.label }}</a>{% endfor %}{% if p.note %}<span class="na">{{ p.note }}</span>{% endif %}{% if include.summary and p.tldr %}<button type="button" class="psum" aria-expanded="false"><i class="fa-solid fa-align-left" aria-hidden="true"></i>Summary</button>{% endif %}{{ include.after }}</p>

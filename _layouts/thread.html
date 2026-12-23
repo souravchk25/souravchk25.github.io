@@ -4,7 +4,7 @@ layout: default
 {%- comment -%}
   One page per research thread, at /research/<id>/. The page is a stub in research/ (front matter: layout: thread, thread: <id>, permalink).
   Title from _data/themes.yml; question, text and figure from _includes/themes/<id>.html; papers from _data/papers.yml.
-  A paper's title links to its own page (papers/<id>.html) when there is one, else to its url:, else it has no link.
+  Each paper is drawn by _includes/paper.html, the same card the Research panel on the home page uses, so the two always match.
   The share preview is images/share/thread-<id>.png, set in _includes/page-meta.html.
   Ways out: the name and the Home link (top right) go to the home page; at the end, the previous and next thread,
   "Back to the home page" (which opens Research on the home page at this thread) and "All five threads".
@@ -26,17 +26,7 @@ layout: default
   <div class="plist">
     <h4>Papers<a class="plist-all" href="{{ '/publications/' | relative_url }}">all papers in one list</a></h4>
     {%- for p in tp %}
-    {%- assign pp = site.pages | where: "paper", p.id | first %}
-    <div class="paper">
-      <div class="pthumb{% if p.thumb_style == 'drawn' %} clean{% endif %}">{% include thumbs/{{ p.id }}.html %}</div>
-      <div>
-        <h5>{% if pp %}<a href="{{ pp.url | relative_url }}">{{ p.title }}</a>{% elsif p.url %}<a href="{{ p.url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}{% for b in p.badges %}<span class="badge b-{{ b.type }}">{{ b.text }}</span>{% endfor %}</h5>
-        <p class="authors">{{ p.authors | replace: site.data.profile.name, me }}{% if p.equal %} <small>*equal contribution</small>{% endif %}</p>
-        {% if p.venue %}<p class="venue">{{ p.venue }}{% if p.abbr %}<span class="abbr">{{ p.abbr }}</span>{% endif %}</p>{% endif %}
-        {% if p.tldr %}<p class="tldr j">{{ p.tldr }}</p>{% endif %}
-        <p class="res-links">{% for l in p.links %}{% if l.url contains '://' %}<a href="{{ l.url }}">{{ l.label }}</a>{% else %}<a href="{{ l.url | prepend: '/' | replace: '//', '/' | relative_url }}">{{ l.label }}</a>{% endif %}{% endfor %}{% if p.note %}<span class="na">{{ p.note }}</span>{% endif %}</p>
-      </div>
-    </div>
+    {% include paper.html p=p %}
     {%- endfor %}
   </div>
   {%- endif %}

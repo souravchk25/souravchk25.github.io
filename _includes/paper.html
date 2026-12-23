@@ -1,12 +1,15 @@
-<!-- one paper card; fields are described at the top of _data/papers.yml -->
+<!-- One paper card; fields are described at the top of _data/papers.yml. Used by the Research panel on the home page
+     and by every thread page (_layouts/thread.html), so a paper always looks the same and has the same links in both.
+     Its title links to its own page (a page with paper: <id>) when there is one, else to its url:, else it has no link. -->
 {% assign p = include.p %}{% assign me = '<span class="me">' | append: site.data.profile.name | append: '</span>' %}
 <div class="paper">
   <div class="pthumb{% if p.thumb_style == 'drawn' %} clean{% endif %}">{% include thumbs/{{ p.id }}.html %}</div>
   <div>
-    <h5>{% if p.url %}<a href="{{ p.url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}{% for b in p.badges %}<span class="badge b-{{ b.type }}">{{ b.text }}</span>{% endfor %}</h5>
+    {%- assign pp = site.pages | where: "paper", p.id | first %}
+    <h5>{% if pp %}<a href="{{ pp.url | relative_url }}">{{ p.title }}</a>{% elsif p.url %}<a href="{{ p.url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}{% for b in p.badges %}<span class="badge b-{{ b.type }}">{{ b.text }}</span>{% endfor %}</h5>
     <p class="authors">{{ p.authors | replace: site.data.profile.name, me }}{% if p.equal %} <small>*equal contribution</small>{% endif %}</p>
     {% if p.venue %}<p class="venue">{{ p.venue }}{% if p.abbr %}<span class="abbr">{{ p.abbr }}</span>{% endif %}</p>{% endif %}
     {% if p.tldr %}<p class="tldr j">{{ p.tldr }}</p>{% endif %}
-    <p class="res-links">{% for l in p.links %}<a href="{% if l.url contains '://' %}{{ l.url }}{% else %}{{ l.url | relative_url }}{% endif %}">{{ l.label }}</a>{% endfor %}{% if p.note %}<span class="na">{{ p.note }}</span>{% endif %}</p>
+    {% include paper-links.html p=p %}
   </div>
 </div>
